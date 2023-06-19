@@ -29,6 +29,7 @@ CloseCamera(void) : camera class의 release
 GetCameraFrame(std::vector &sendbuff) 
 : 일정 주기(videoClient/videoServer의 thread 동작주기)로 동작하여 open된 cv class에 data를 저장함. OpenCV의 rotate 함수로 180도 회전, imencode 함수로 still image codec으로 encoding 수행하여 frame matrix 구조체에 data 저장함.
 해당 imencode의 argument를 변경하여 codec을 변경할 수 있음. (ex. jpg, webp, tiff, png 등) 단, parameter에 codec별 설정의 변경이 필요함. 주요 factor로 quality를 정할 수 있음.
+
 `TODO: capture 주기 / processing time / buffer usage / encoding 결과물의 size 실측 및 buffer overflow 여부 / video codec 사용 가능성`
 
 _**VideoClient.cpp**_
