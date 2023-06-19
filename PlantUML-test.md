@@ -9,6 +9,6 @@
 ![name of the diagram](past link here)
 ```
 
-![sample diagram](https://www.plantuml.com/plantuml/svg/SoWkIImgAStDuNBAJrBGjLDmpCbCJbMmKaW10Yw7rBmKe1m0)
+![sample diagram](https://www.plantuml.com/plantuml/svg/SoWkIImgAStDuNBEo5VGjLFmJinBLx1Io4ZDoSdd0d50WXw9UI2nJ2uW0ypFHr84ue04WGRaGrI1M20HdzHKk2eW6oGKKWfH0gGXMk0A75BpKe3k0000)
 
 
