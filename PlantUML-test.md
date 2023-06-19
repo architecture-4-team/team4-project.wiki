@@ -6,9 +6,9 @@
 4. copy the link.
 5. use below code block
 ```
-![name of the diagram](past link herer)
+![name of the diagram](past link here)
 ```
 
-![aaaa](https://www.plantuml.com/plantuml/svg/SoWkIImgAStDuNBAJrBGjLDmpCbCJbMmKaW10Yw7rBmKe1m0)
+![sample diagram](https://www.plantuml.com/plantuml/svg/SoWkIImgAStDuNBAJrBGjLDmpCbCJbMmKaW10Yw7rBmKe1m0)
 
 
