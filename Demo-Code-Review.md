@@ -26,14 +26,58 @@ OpenCamera(void) : openCV VideoCapture() API로 webcam을 연결할 수 있도�
 
 CloseCamera(void) : camera class의 release
 
-GetCameraFrame(std::vector &sendbuff) : 일정 주기(videoClient/videoServer의 thread 동작주기)로 동작하여 open된 cv class에 data를 저장함. OpenCV의 rotate 함수로 180도 회전, imencode 함수로 still image codec으로 encoding 수행하여 frame matrix 구조체에 data 저장함
-
+GetCameraFrame(std::vector &sendbuff) 
+: 일정 주기(videoClient/videoServer의 thread 동작주기)로 동작하여 open된 cv class에 data를 저장함. OpenCV의 rotate 함수로 180도 회전, imencode 함수로 still image codec으로 encoding 수행하여 frame matrix 구조체에 data 저장함.
 해당 imencode의 argument를 변경하여 codec을 변경할 수 있음. (ex. jpg, webp, tiff, png 등) 단, parameter에 codec별 설정의 변경이 필요함. 주요 factor로 quality를 정할 수 있음.
+`TODO: capture 주기 / processing time / buffer usage / encoding 결과물의 size 실측 및 buffer overflow 여부 / video codec 사용 가능성`
 
 _**VideoClient.cpp**_
 
-DWORD WINAPI ThreadVideoClient(LPVOID ivalue) : socket 연결을 통하여 전송 받은 buffer data를 확인하여(review 필요함) OPENCV의 imdecode function으로 decoding 처리함. 처리된 data는 CV matrix인 &ImageIn에 저장됨. 이후 displayImage function으로 propagated 되어, SetupBitMapInfo으로 압축 header 정보가 획득되며, 이후 StretchDIBits API를 이용하여 화면에 출력됨.
+DWORD WINAPI ThreadVideoClient(LPVOID ivalue) 
+: socket 연결을 통하여 전송 받은 buffer data를 확인하여(review 필요함) OPENCV의 imdecode function으로 decoding 처리함. 처리된 data는 CV matrix인 &ImageIn에 저장됨. 이후 displayImage function으로 propagated 되어, SetupBitMapInfo으로 압축 header 정보가 획득되며, 이후 StretchDIBits API를 이용하여 화면에 출력됨.
+
+`TODO: 다중 Decoding 가능성 / Packet drop에 따른 video quality condition / video image copy/decoding latency`
 
 _**VideoServer.cpp**_
 
 videoClient.cpp와 동일 구조로 영상 처리 수행됨
+
+---
+## Audio 
+OPUS codec : https://www.opus-codec.org/docs/html_api/index.html
+>Sampling rates from 8 to 48 kHz
+>Bit-rates from 6 kb/s 510 kb/s
+>Support for both constant bit-rate (CBR) and variable bit-rate (VBR)
+>Audio bandwidth from narrowband to full-band
+>Support for speech and music
+>Support for mono and stereo
+>Frame sizes from 2.5 ms to 60 ms
+>Good loss robustness and packet loss concealment (PLC)
+>Floating point and fixed-point implementation
+
+
+_**VoipVoice.cpp**_
+
+>**func** : VoipVoiceStart (...): 
+>
+>>SetUpUdpVoipNetwork() : socket initiation, `TODO: detail`
+>>
+>>hEvent_MicThreadEnd : Mic thread 처리를 위한 event handler 
+>>
+>>hEvent_RenderThreadEnd : `TODO`
+>>
+>>encoder = _opus_encoder_create _: opus Audio encoder를 사용하기 위한 class struct 
+>>
+>>err = _opus_encoder_ctl _: opus Audio encoder의 bitrate(_**음질**_) 설정 
+>>
+>>decoder = _opus_decoder_create_ : opus Audio decoder를 사용하기 위한 class struct 
+>>
+>>hThreadRecvUdp : `TODO`
+>>
+>>hThreadRenderToSpkr : `TODO` Speaker Out/Decoding thread를 위한 class?
+>>
+>>hThreadCaptureMic : `TODO` Mic Recording/Encoding thread를 위한 class?
+>>
+>>voip 설정
+
+
