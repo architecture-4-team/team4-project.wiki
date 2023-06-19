@@ -20,6 +20,8 @@ hThreadCaptureMic : 마이크로 부터 신호를 읽어들이기를 기다리�
 ---
 ## Camera/Display 
 
+`TODO : OpenCV API로 Library interfacing 결정여부 / OpenCV 사용 시 codec 변경을 위한 interface, class구조 결정'
+
 _**Camera.cpp**_
 
 OpenCamera(void) : openCV VideoCapture() API로 webcam을 연결할 수 있도록 class 초기화
@@ -46,6 +48,9 @@ videoClient.cpp와 동일 구조로 영상 처리 수행됨
 ---
 ## Audio 
 OPUS codec : https://www.opus-codec.org/docs/html_api/index.html
+
+`TODO: OPUS codec과 같은 구조의 다른 Audio Codec 확인 / Codec switching을 위한 interface, class 구조 결정`
+
 >Sampling rates from 8 to 48 kHz
 >Bit-rates from 6 kb/s 510 kb/s
 >Support for both constant bit-rate (CBR) and variable bit-rate (VBR)
