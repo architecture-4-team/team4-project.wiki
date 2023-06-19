@@ -2,7 +2,7 @@
 
 1. go to https://www.plantuml.com/plantuml/uml/SyfFKj2rKt3CoKnELR1Io4ZDoSa70000
 2. edit a diagram you want
-3. click SVG link under the diagram editor. then show rendered diagram in current window.
+3. click SVG link under the diagram editor. then rendered diagram will be showing in same window.
 4. copy the link.
 5. use below code block
 ```
