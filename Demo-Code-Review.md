@@ -1,6 +1,8 @@
 ## Network
-Basic TCP/IP socket programming flow
-![](https://t1.daumcdn.net/cfile/tistory/995C23465C7DD7E30B?original)
+Basic TCP/IP socket programming flow <br>
+![](https://t1.daumcdn.net/cfile/tistory/995C23465C7DD7E30B?original) <br>
+Basic UDP socket programming flow <br>
+![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Ft1.daumcdn.net%2Fcfile%2Ftistory%2F2564D74C58D8F39828) <br>
 
 _**VideoClient.cpp**_ <br>
 static SOCKET Client : Client에서 TCP연결을 위해 사용되는 Video data 전송용 소켓
