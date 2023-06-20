@@ -4,7 +4,7 @@ _**VideoClient.cpp**_ <br>
 static SOCKET Client : Client에서 TCP연결을 위해 사용되는 Video data 전송용 소켓
 
 _**VideoServer.cpp**_ <br>
-static SOCKET Listen : 서버의 TCP 연결을 기다리는 동안 사용되는 소켓
+static SOCKET Listen : 서버의 TCP 연결을 기다리는 동안 사용되는 소켓 <br>
 static SOCKET Accept : Listen 소켓을 통해 연결 요청 수락시 생성되어 사용되는 서버의 Video data 전송용 TCP 소켓
 
 _**VoipNetwork.cpp**_ <br>
