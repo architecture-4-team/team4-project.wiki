@@ -1,3 +1,6 @@
+## GUI 및 초기 동작 Sequence
+https://docs.google.com/spreadsheets/d/1cVYLH8AiYvrLe4aaC8VKzdFJEp6ORUgnxUcWoWU5MDs/edit?usp=drive_link
+
 ## Network
 Basic TCP socket programming flow <br>
 ![](https://t1.daumcdn.net/cfile/tistory/995C23465C7DD7E30B?original) <br>
