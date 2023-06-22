@@ -22,3 +22,21 @@ This diagram demonstrates the basic exchange of SIP messages between the User Ag
 위 다이어그램에서는 사용자가 사용자 에이전트를 통해 서버에 등록하는 과정을 보여줍니다. 사용자는 REGISTER 메시지를 보내어 등록을 요청하고, 사용자 에이전트는 이를 서버에 전달합니다. 서버는 성공적으로 등록을 처리한 후 200 OK 응답을 보냅니다.
 
 이 다이어그램은 사용자 에이전트와 서버 간의 기본적인 SIP 메시지 교환을 보여주고 있습니다. 인증 과정은 제외되었으므로, 서버로부터 인증이 필요한 응답이 오는 경우나 사용자 에이전트가 인증 정보를 보내는 부분은 포함되지 않습니다.
+
+# Call Flow 
+## INVITE 
+```plantuml
+@startuml
+participant CallerUA as CU
+participant CalleeUA as CA
+
+CU -> CA: Invite Request
+CA --> CU: 100 Trying
+CA --> CU: 180 Ringing
+CA --> CU: 200 OK
+@enduml
+```
+
+CallerUA initiates the call by sending an Invite message, and CalleeUA responds with a 100 Trying message along with a 180 Ringing message. This informs CallerUA about the call progress and indicates the ringing state.
+
+CallerUA가 Invite 메시지를 전송하여 통화를 시작하고, CalleeUA는 100 Trying과 함께 180 Ringing 메시지를 전송합니다. 이를 통해 CallerUA는 통화 연결 상태를 나타내는 180 Ringing 메시지를 수신하게 됩니다. 
