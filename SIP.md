@@ -1,0 +1,24 @@
+# Registration 
+Here is a simplified diagram showing the flow of SIP messages between the User Agent (UA) and the Server, excluding the authentication part:
+아래는 사용자 에이전트와 서버 간의 SIP 메시지 흐름을 보여주는 간소화된 다이어그램입니다. 인증 부분을 제외하고 사용자 에이전트가 서버에 등록하는 과정을 설명합니다.
+
+```plantuml
+@startuml
+actor User
+participant UserAgent as UA
+participant Server
+
+User -> UA: REGISTER
+UA -> Server: REGISTER Request
+Server --> UA: 200 OK
+
+@enduml
+```
+
+In the above diagram, it illustrates the process where the user registers with the server through the User Agent. The user sends a REGISTER message to request registration, and the User Agent forwards it to the server. The server processes the registration and responds with a 200 OK message.
+
+This diagram demonstrates the basic exchange of SIP messages between the User Agent and the Server, without including the authentication process.
+
+위 다이어그램에서는 사용자가 사용자 에이전트를 통해 서버에 등록하는 과정을 보여줍니다. 사용자는 REGISTER 메시지를 보내어 등록을 요청하고, 사용자 에이전트는 이를 서버에 전달합니다. 서버는 성공적으로 등록을 처리한 후 200 OK 응답을 보냅니다.
+
+이 다이어그램은 사용자 에이전트와 서버 간의 기본적인 SIP 메시지 교환을 보여주고 있습니다. 인증 과정은 제외되었으므로, 서버로부터 인증이 필요한 응답이 오는 경우나 사용자 에이전트가 인증 정보를 보내는 부분은 포함되지 않습니다.
