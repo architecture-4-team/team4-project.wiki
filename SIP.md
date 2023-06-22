@@ -34,9 +34,35 @@ CU -> CA: Invite Request
 CA --> CU: 100 Trying
 CA --> CU: 180 Ringing
 CA --> CU: 200 OK
+CallerUA --> CalleeUA: ACK
 @enduml
 ```
 
 CallerUA initiates the call by sending an Invite message, and CalleeUA responds with a 100 Trying message along with a 180 Ringing message. This informs CallerUA about the call progress and indicates the ringing state.
 
 CallerUA가 Invite 메시지를 전송하여 통화를 시작하고, CalleeUA는 100 Trying과 함께 180 Ringing 메시지를 전송합니다. 이를 통해 CallerUA는 통화 연결 상태를 나타내는 180 Ringing 메시지를 수신하게 됩니다. 
+
+## BYE
+```plantuml
+@startuml
+
+participant CallerUA as "CallerUA"
+participant CalleeUA as "CalleeUA"
+
+CallerUA -> CalleeUA: Invite
+CalleeUA --> CallerUA: 100 Trying
+CalleeUA --> CallerUA: 180 Ringing
+CalleeUA --> CallerUA: 200 OK
+CallerUA --> CalleeUA: ACK
+
+... Call in progress ...
+
+CallerUA -> CalleeUA: BYE
+CalleeUA --> CallerUA: 200 OK
+
+@enduml
+```
+
+This diagram illustrates the addition of the BYE message, which is sent by the CallerUA to initiate the call termination. The CalleeUA responds with a 200 OK message to confirm the termination.
+
+이 다이어그램은 CallerUA가 통화 종료를 시작하기 위해 보내는 BYE 메시지가 추가되는 과정을 보여줍니다. CalleeUA는 종료 확인을 위해 200 OK 메시지로 응답합니다.
