@@ -66,3 +66,29 @@ CalleeUA --> CallerUA: 200 OK
 This diagram illustrates the addition of the BYE message, which is sent by the CallerUA to initiate the call termination. The CalleeUA responds with a 200 OK message to confirm the termination.
 
 이 다이어그램은 CallerUA가 통화 종료를 시작하기 위해 보내는 BYE 메시지가 추가되는 과정을 보여줍니다. CalleeUA는 종료 확인을 위해 200 OK 메시지로 응답합니다.
+
+## CANCEL
+```plantuml
+@startuml
+
+participant CallerUA as "CallerUA"
+participant CalleeUA as "CalleeUA"
+
+CallerUA -> CalleeUA: Invite
+CalleeUA --> CallerUA: 100 Trying
+CalleeUA --> CallerUA: 180 Ringing
+CalleeUA --> CallerUA: 200 OK
+CallerUA --> CalleeUA: ACK
+
+... Call in progress ...
+
+CallerUA -> CalleeUA: CANCEL
+CalleeUA --> CallerUA: 200 OK to CANCEL
+
+@enduml
+
+```
+
+This diagram includes the SIP CANCEL message. The CallerUA sends the CANCEL message to cancel the call, and the CalleeUA responds with a 200 OK message to acknowledge the cancellation request.
+
+이 다이어그램은 SIP CANCEL 메시지를 포함하고 있습니다. CallerUA는 CANCEL 메시지를 전송하여 통화를 취소하고, CalleeUA는 200 OK 메시지로 CANCEL 요청을 수락합니다.
