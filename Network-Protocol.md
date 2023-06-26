@@ -8,41 +8,46 @@
 
 ### Client - Client
 - Start connection directly between client through UDP? or same as Demo program
-![](https://mermaid.ink/svg/pako:eNqdVEFPwjAY_SvNd8Jk4tqVCT2QGPBg4oEE9WB2qVuZjazFrjMi4b9bhC1AhmPssHSv772-r9_yrSDWiQAGufgshIrFWPLU8CxSCC24sTKWC64smgrzJcwxOppLoSyuh0k9HNTDdAMbEVtk0rcO6fU8tH359GqztTvqejjcRmHoUadSoUzkOU8F6jyNJntEci4xOJdIm4nbbcfbhWUOUUmZyCtPLBcUPaiZPiknB3LcVh7Uy8mZctogD47kjnvYQZ-e7GBV34RM0ItMhL65KxLp3J7Hx02srrKBi_cLb-AGF_nSRi5t4UsuytvmztrkJS0ytPH9rzb3x4AHmTAZl4mbQKsNGIF9F5mIgLllws1HBJFaOx4vrJ4uVQzMmkJ4UCwSbstpBWzG53mF3ifSalOBbsq8ap3tfwNbwTewAHd999DBwCe3wYCQvgdLYNgPuz4Jw14YYOwT4vfXHvz8WeD1L5LJpFI)
+[![](https://mermaid.ink/img/pako:eNqlVE1PwzAM_SuRTyAVaNMyWA5ICDggIYTEl4R6CY07ItpkpOnEmPbfCdvadWJjLfMpfX5-znOtTCDRAoFBgR8lqgQvJR8YnseKuBhyY2Uih1xZco9mhOY3fpFJVDbYlKCbEuGmRBSreWqhfHB2Nu_NyI0eSEVyLAo-QLL3cHG336TS9tSwPTXaRp2Tb7VFoh2LVORnLq1UA5JqQxKtUjQ_AyYJzzJSWOcbRVXMM7uZQhYx13W3WQyGOUSJyrtXOasOEblWqW76WSNCV0SC_4mE60VoJ5Foi0i4IrKUWc69qqydnafWwQYTOUJBpCs3ObdSK8JfdTmbuMJkBpCm5HLxaqknKVDPeh-dl0LqvcfLppfl_tX_plVF0Jxhq4pwhx5Ry4qocw-6g4_u0-3ug3a-Vfcefzt3qx0r8CBHt4NSuBd38pOIwb5hjjEwdxTcvMcQq6nj8dLq-7FKgFlTogflUHBbvc7AUp4VNXolpNWmBt1b-qJ13vwGNoFPYGFw6LuI-n2fnoR9Sk89GAML_N6hT3u9414YBD6l_unUg6-ZRDD9Bmtm5Zc?type=png)](https://mermaid.live/edit#pako:eNqlVE1PwzAM_SuRTyAVaNMyWA5ICDggIYTEl4R6CY07ItpkpOnEmPbfCdvadWJjLfMpfX5-znOtTCDRAoFBgR8lqgQvJR8YnseKuBhyY2Uih1xZco9mhOY3fpFJVDbYlKCbEuGmRBSreWqhfHB2Nu_NyI0eSEVyLAo-QLL3cHG336TS9tSwPTXaRp2Tb7VFoh2LVORnLq1UA5JqQxKtUjQ_AyYJzzJSWOcbRVXMM7uZQhYx13W3WQyGOUSJyrtXOasOEblWqW76WSNCV0SC_4mE60VoJ5Foi0i4IrKUWc69qqydnafWwQYTOUJBpCs3ObdSK8JfdTmbuMJkBpCm5HLxaqknKVDPeh-dl0LqvcfLppfl_tX_plVF0Jxhq4pwhx5Ry4qocw-6g4_u0-3ug3a-Vfcefzt3qx0r8CBHt4NSuBd38pOIwb5hjjEwdxTcvMcQq6nj8dLq-7FKgFlTogflUHBbvc7AUp4VNXolpNWmBt1b-qJ13vwGNoFPYGFw6LuI-n2fnoR9Sk89GAML_N6hT3u9414YBD6l_unUg6-ZRDD9Bmtm5Zc)
 <details>
 <summary>접기/펼치기</summary>
 
 ```
 sequenceDiagram
-  participant Server
-  participant Client1
-  participant Client2
-  participant Client3
-  participant Client4
-  rect rgb(255, 255, 204)
-  Client1->>Server: Login message (TCP)
-  Client2->>Server: Login message (TCP)
-  Client3->>Server: Login message (TCP)
-  Client4->>Server: Login message (TCP)
-  Server->>Client1: Send Client2, Client3, Client4 Info (TCP)
-  Server->>Client2: Send Client1, Client3, Client4 Info (TCP)
-  Server->>Client3: Send Client1, Client2, Client4 Info (TCP)
-  Server->>Client4: Send Client1, Client2, Client3 Info (TCP)
-  end
-  rect rgb(204, 255, 204)
-  Client1->>Client2: P2P Video/Audio (UDP)
-  Client2->>Client1: P2P Video/Audio (UDP)
-  Client1->>Client3: P2P Video/Audio (UDP)
-  Client3->>Client1: P2P Video/Audio (UDP)
-  Client1->>Client4: P2P Video/Audio (UDP)
-  Client4->>Client1: P2P Video/Audio (UDP)
-  Client2->>Client3: P2P Video/Audio (UDP)
-  Client3->>Client2: P2P Video/Audio (UDP)
-  Client2->>Client4: P2P Video/Audio (UDP)
-  Client4->>Client2: P2P Video/Audio (UDP)
-  Client3->>Client4: P2P Video/Audio (UDP)
-  Client4->>Client3: P2P Video/Audio (UDP)
-  end
+    participant Server
+    participant Client1
+    participant Client2
+    participant Client3
+    participant Client4
+
+    Client1->>Server: Login message (TCP)
+    Client2->>Server: Login message (TCP)
+    Client3->>Server: Login message (TCP)
+    Client4->>Server: Login message (TCP)
+
+    Note over Server: Waiting for conference call started
+
+    alt conference call started
+        Server->>Client1: Send Client2, Client3, Client4 Info (TCP)
+        Server->>Client2: Send Client1, Client3, Client4 Info (TCP)
+        Server->>Client3: Send Client1, Client2, Client4 Info (TCP)
+        Server->>Client4: Send Client1, Client2, Client3 Info (TCP)
+
+        Note over Client1,Client2: After recived information about connection  
+
+        Client1->>Client2: Video(TCP)/Audio(UDP)
+        Client2->>Client1: Video(TCP)/Audio(UDP)
+        Client1->>Client3: Video(TCP)/Audio(UDP)
+        Client3->>Client1: Video(TCP)/Audio(UDP)
+        Client1->>Client4: Video(TCP)/Audio(UDP)
+        Client4->>Client1: Video(TCP)/Audio(UDP)
+        Client2->>Client3: Video(TCP)/Audio(UDP)
+        Client3->>Client2: Video(TCP)/Audio(UDP)
+        Client2->>Client4: Video(TCP)/Audio(UDP)
+        Client4->>Client2: Video(TCP)/Audio(UDP)
+        Client3->>Client4: Video(TCP)/Audio(UDP)
+        Client4->>Client3: Video(TCP)/Audio(UDP)
+    end
 ```
 </details>
 
