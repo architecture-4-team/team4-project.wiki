@@ -8,7 +8,7 @@
 
 ### Client - Client
 - Start connection directly between client through UDP? or same as Demo program
-[![](https://mermaid.ink/img/pako:eNqlVE1PwzAM_SuRTyAVaNMyWA5ICDggIYTEl4R6CY07ItpkpOnEmPbfCdvadWJjLfMpfX5-znOtTCDRAoFBgR8lqgQvJR8YnseKuBhyY2Uih1xZco9mhOY3fpFJVDbYlKCbEuGmRBSreWqhfHB2Nu_NyI0eSEVyLAo-QLL3cHG336TS9tSwPTXaRp2Tb7VFoh2LVORnLq1UA5JqQxKtUjQ_AyYJzzJSWOcbRVXMM7uZQhYx13W3WQyGOUSJyrtXOasOEblWqW76WSNCV0SC_4mE60VoJ5Foi0i4IrKUWc69qqydnafWwQYTOUJBpCs3ObdSK8JfdTmbuMJkBpCm5HLxaqknKVDPeh-dl0LqvcfLppfl_tX_plVF0Jxhq4pwhx5Ry4qocw-6g4_u0-3ug3a-Vfcefzt3qx0r8CBHt4NSuBd38pOIwb5hjjEwdxTcvMcQq6nj8dLq-7FKgFlTogflUHBbvc7AUp4VNXolpNWmBt1b-qJ13vwGNoFPYGFw6LuI-n2fnoR9Sk89GAML_N6hT3u9414YBD6l_unUg6-ZRDD9Bmtm5Zc?type=png)](https://mermaid.live/edit#pako:eNqlVE1PwzAM_SuRTyAVaNMyWA5ICDggIYTEl4R6CY07ItpkpOnEmPbfCdvadWJjLfMpfX5-znOtTCDRAoFBgR8lqgQvJR8YnseKuBhyY2Uih1xZco9mhOY3fpFJVDbYlKCbEuGmRBSreWqhfHB2Nu_NyI0eSEVyLAo-QLL3cHG336TS9tSwPTXaRp2Tb7VFoh2LVORnLq1UA5JqQxKtUjQ_AyYJzzJSWOcbRVXMM7uZQhYx13W3WQyGOUSJyrtXOasOEblWqW76WSNCV0SC_4mE60VoJ5Foi0i4IrKUWc69qqydnafWwQYTOUJBpCs3ObdSK8JfdTmbuMJkBpCm5HLxaqknKVDPeh-dl0LqvcfLppfl_tX_plVF0Jxhq4pwhx5Ry4qocw-6g4_u0-3ug3a-Vfcefzt3qx0r8CBHt4NSuBd38pOIwb5hjjEwdxTcvMcQq6nj8dLq-7FKgFlTogflUHBbvc7AUp4VNXolpNWmBt1b-qJ13vwGNoFPYGFw6LuI-n2fnoR9Sk89GAML_N6hT3u9414YBD6l_unUg6-ZRDD9Bmtm5Zc)
+[![](https://mermaid.ink/img/pako:eNqlVE1r3DAQ_SuDTltwU1v2brM6BELSQyCUQNoUii-KNXZFbWkryyHpsv-9sx_2ekk2sRsdhDzz3hu98aAly6xCJliNfxo0GV5qWThZpQZoLaTzOtMLaTzcontA9zx-UWo0PjqW4McS8bFEQgmHmQdX3E_4dBpAu33YUnYVP56dbe8k4NoW2kCFdS0LhMm3i5sDKB8OjYdDk7egW_BX6xEsoaAF_5Daa1NAbh1k1uTo1o2HTJYl1J76gaoly9Ifh8BubXXpNrvGCIoY1XoPWmftIYErk9u-nxdE-IFI9H8i8csifJRI8oZIfCCyl9n3vWV2zs5zT2GaMf2ACjTRXSW9tgbkvW02HTc0gOsA9CX3g9dJ3WmFdlP703mjtJ18v-x72c9f928GMaJ-Dwcx4nfUSAYyktE1-Dt8jO_ueB989K3G13jdOY12amhjAauQxlAreoyX61zK_C-sMGWCjkq63ylLzYpwsvH29slkTHjXYMCahZK-fbiZyGVZd9EvSnvruiA9sz-trfrfTCzZIxNxdBLSSubzkH-O55yfBuyJiSicnYR8NpvO4igKOQ9PVwH7u5GIVv8AYCfstA?type=png)](https://mermaid.live/edit#pako:eNqlVE1r3DAQ_SuDTltwU1v2brM6BELSQyCUQNoUii-KNXZFbWkryyHpsv-9sx_2ekk2sRsdhDzz3hu98aAly6xCJliNfxo0GV5qWThZpQZoLaTzOtMLaTzcontA9zx-UWo0PjqW4McS8bFEQgmHmQdX3E_4dBpAu33YUnYVP56dbe8k4NoW2kCFdS0LhMm3i5sDKB8OjYdDk7egW_BX6xEsoaAF_5Daa1NAbh1k1uTo1o2HTJYl1J76gaoly9Ifh8BubXXpNrvGCIoY1XoPWmftIYErk9u-nxdE-IFI9H8i8csifJRI8oZIfCCyl9n3vWV2zs5zT2GaMf2ACjTRXSW9tgbkvW02HTc0gOsA9CX3g9dJ3WmFdlP703mjtJ18v-x72c9f928GMaJ-Dwcx4nfUSAYyktE1-Dt8jO_ueB989K3G13jdOY12amhjAauQxlAreoyX61zK_C-sMGWCjkq63ylLzYpwsvH29slkTHjXYMCahZK-fbiZyGVZd9EvSnvruiA9sz-trfrfTCzZIxNxdBLSSubzkH-O55yfBuyJiSicnYR8NpvO4igKOQ9PVwH7u5GIVv8AYCfstA)
 <details>
 <summary>접기/펼치기</summary>
 
@@ -19,7 +19,7 @@ sequenceDiagram
     participant Client2
     participant Client3
     participant Client4
-
+ rect rgb(255, 255, 255)
     Client1->>Server: Login message (TCP)
     Client2->>Server: Login message (TCP)
     Client3->>Server: Login message (TCP)
@@ -48,6 +48,7 @@ sequenceDiagram
         Client3->>Client4: Video(TCP)/Audio(UDP)
         Client4->>Client3: Video(TCP)/Audio(UDP)
     end
+end
 ```
 </details>
 
