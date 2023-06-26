@@ -8,8 +8,10 @@
 
 ### Client - Client
 - Start connection directly between client through UDP? or same as Demo program
+![](https://mermaid.ink/svg/pako:eNqdVEFPwjAY_SvNd8Jk4tqVCT2QGPBg4oEE9WB2qVuZjazFrjMi4b9bhC1AhmPssHSv772-r9_yrSDWiQAGufgshIrFWPLU8CxSCC24sTKWC64smgrzJcwxOppLoSyuh0k9HNTDdAMbEVtk0rcO6fU8tH359GqztTvqejjcRmHoUadSoUzkOU8F6jyNJntEci4xOJdIm4nbbcfbhWUOUUmZyCtPLBcUPaiZPiknB3LcVh7Uy8mZctogD47kjnvYQZ-e7GBV34RM0ItMhL65KxLp3J7Hx02srrKBi_cLb-AGF_nSRi5t4UsuytvmztrkJS0ytPH9rzb3x4AHmTAZl4mbQKsNGIF9F5mIgLllws1HBJFaOx4vrJ4uVQzMmkJ4UCwSbstpBWzG53mF3ifSalOBbsq8ap3tfwNbwTewAHd999DBwCe3wYCQvgdLYNgPuz4Jw14YYOwT4vfXHvz8WeD1L5LJpFI)
+<details>
+<summary>접기/펼치기</summary>
 
-```mermaid
 sequenceDiagram
   participant Server
   participant Client1
@@ -40,7 +42,7 @@ sequenceDiagram
   Client3->>Client4: P2P Video/Audio (UDP)
   Client4->>Client3: P2P Video/Audio (UDP)
   end
-```
+</details>
 
 
 ## Login sequence
