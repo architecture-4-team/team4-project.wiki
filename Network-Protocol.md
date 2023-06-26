@@ -12,6 +12,7 @@
 <details>
 <summary>접기/펼치기</summary>
 
+```
 sequenceDiagram
   participant Server
   participant Client1
@@ -42,6 +43,7 @@ sequenceDiagram
   Client3->>Client4: P2P Video/Audio (UDP)
   Client4->>Client3: P2P Video/Audio (UDP)
   end
+```
 </details>
 
 
