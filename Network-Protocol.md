@@ -8,7 +8,7 @@
 
 ### Client - Client
 - Start connection directly between client through UDP? or same as Demo program
-![](https://www.plantuml.com/plantuml/svg/dPHFh-8W5CNt_HHtEPDe9W8h5qRZB6QIoSJ4-RCcxTL7Gi47rEHz-uTOQfuFAsMZzNBk_N7mqBLrtBYkbTN9VujQdBXoi4TpHlEXj9K2bLiaQYHHeuaQgwf-2CnNFM89l_HHA6ZHMdv4-F9dk_lQoqYUZER9s3DPfRH3q7wzbyq6p_-vS48TuQ0DS2cXrkg01bMDK8VVGNSfAwoTqAf2rS1bNjBozgvTg8C6WwyTMbTTHLuUwSjup74_D3um-Ba3xaaxRLpOt3_He9vjkaRen4aMq4caByhfj9XEFz79P3ehfhF7T3f6VngdlMuH6fJyBSpmcxA-syHru1P-QEkcXIZSuy4BbmusGp8jlF0p1hUcvI6WYPZjmuJxR1kq9wqi1bU9V1IrqR8sbjU6qcBAu6_jm9QPB6sbvQqilnLLKuM_VFnq_4Cjy8nDpDDyTRlbrtVNBSjXSa9uM_nsJVlVxuEEHDtYaUv-8Cqbqt4odKnckMGsJcQvP9BhcKprJ7B9B9USvJc3J7F9D9yyVZRXBgpzHzVATm00)
+![](https://www.plantuml.com/plantuml/svg/dPJDhjem48NtUOfPjj955RPNB128Bbgfgf3epzfA1ch9iQdj8F7sTKmSLAu9ZZSG9cVcynaTix6E6zUriZhxRr6BCrSE3cWkQFuhxQH0vPQ96adKQAB6gceO0elrW5Z1DtqI2bgqbfyGFlpOxJyECf8detaozafMAUqGj7y_oDv6px-vS4ATuAWDS2cXrkg81bMDK8VVGTUN5TPEQ5MXQg2VbxIyUsWNwgZ1uDyEhQjk8Y-Fz5LSSpmFZGyClkw1Uz9U6nSEzqiqgD-sNIDqOfC5T1Bfot8wBQRJTtGocywAwUmvdRwcJyJfe5k41YM_XXd-KDPtc_WUk8Klshfv8GhtUFJ2fOFjc4mBV_W5WrlJyX3GHCmEOS9ZjWtQirOMWwjKFahQQ5aRosj3QR5V75pHzNiMVWWsASlVlSYMsIvjfUMjBByLLLE544plop_K0Y_On8GjrlTxV_itkwSxJ4u8xoy_tVB_y_Ee8r6tVAPx74XpoNIQJ6UJMIwPJPDPBfdaUYPpFPDSCiiWvtlE8DDSCiqdJ-yct8MD_-XQ-Gy0)
 <details>
 <summary>접기/펼치기</summary>
 
@@ -48,7 +48,7 @@ Server -> Client1: Start conference call response(TCP)
 Server -> Client2: Start conference call response(TCP)
 Server -> Client3: Start conference call response(TCP)
 Server -> Client4: Start conference call response(TCP)
-else
+else not yet delivered
 Server -> Client1: Not start conference call response(TCP)
 Server -> Client2: Not start conference call response(TCP)
 Server -> Client3: Not start conference call response(TCP)
