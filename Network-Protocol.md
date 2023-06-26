@@ -1,13 +1,5 @@
-## Conference call data flow
-### Server - Client
-- Login from client to server (3-way handshaking omitted) 
-- Share conference call information from server to each client
-  * each client IP
-  * client port (video)
-  * client port (audio)
-
-### Client - Client
-- Action item : Server needs to arbitrate the conference call connection sequence
+## Conference call sequence
+### normal condition command flow
 ![](https://www.plantuml.com/plantuml/svg/dPJDhjem48NtUOfPjj955RPNB128Bbgfgf3epzfA1ch9iQdj8F7sTKmSLAu9ZZSG9cVcynaTix6E6zUriZhxRr6BCrSE3cWkQFuhxQH0vPQ96adKQAB6gceO0elrW5Z1DtqI2bgqbfyGFlpOxJyECf8detaozafMAUqGj7y_oDv6px-vS4ATuAWDS2cXrkg81bMDK8VVGTUN5TPEQ5MXQg2VbxIyUsWNwgZ1uDyEhQjk8Y-Fz5LSSpmFZGyClkw1Uz9U6nSEzqiqgD-sNIDqOfC5T1Bfot8wBQRJTtGocywAwUmvdRwcJyJfe5k41YM_XXd-KDPtc_WUk8Klshfv8GhtUFJ2fOFjc4mBV_W5WrlJyX3GHCmEOS9ZjWtQirOMWwjKFahQQ5aRosj3QR5V75pHzNiMVWWsASlVlSYMsIvjfUMjBByLLLE544plop_K0Y_On8GjrlTxV_itkwSxJ4u8xoy_tVB_y_Ee8r6tVAPx74XpoNIQJ6UJMIwPJPDPBfdaUYPpFPDSCiiWvtlE8DDSCiqdJ-yct8MD_-XQ-Gy0)
 <details>
 <summary>접기/펼치기</summary>
@@ -84,6 +76,16 @@ end
 ```
 </details>
 
+
+### Server - Client
+- Login from client to server (3-way handshaking omitted) 
+- Share conference call information from server to each client
+  * each client IP
+  * client port (video)
+  * client port (audio)
+
+### Client - Client
+- Action item : Server needs to arbitrate the conference call connection sequence
 
 ## Login sequence
 - Action item : Need to define message structure
