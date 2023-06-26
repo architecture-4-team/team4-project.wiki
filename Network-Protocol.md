@@ -1,10 +1,10 @@
 ## Conference call data flow
 ### Server - Client
-- Login from client to server
+- Login from client to server (3-way handshaking omitted) 
 - Share conference call information from server to each client
-  client IP
-  client port (video)
-  client port (audio)
+  * each client IP
+  * client port (video)
+  * client port (audio)
 
 ### Client - Client
 - Start connection directly between client through UDP?
