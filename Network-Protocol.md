@@ -42,6 +42,7 @@ sequenceDiagram
   end
 ```
 
+
 ## Login sequence
 - Action item : Need to define message structure
 
