@@ -79,13 +79,6 @@ end
 ### Server - Client
 - Login from client to server (TCP 3-way handshaking omitted) [Login sequence](#Login-sequence)
 - Share conference call information from server to each client [Conference call information request](#Conference-call-information-request)
-```diff
-Data
-+ Structure of below information (i.e. for C1, all others(C2,C3,C4) needed)
-+ the destination client IP
-+ the destination client port (video)
-+ the destination client port (audio)
-```
 - Start conference call command
 ```diff
 possible command
@@ -109,6 +102,7 @@ Action item
 Client -> Server (Login request message)
 ```diff
 Data
++ message type (Login request)
 + ID (email address, name, ...)
 + password
 + IP address
@@ -116,7 +110,8 @@ Data
 Server -> Client (Login response message)
 ```diff
 Data
-+ Login status (Success/Failure)
++ message type (Login response)
++ message status (Login status : Valid/Invalid)
 ```
 ![img2](https://www.plantuml.com/plantuml/svg/VOzH2i8m38RVSueUG2-m1na8Wg0W3dmlNJO2NJhRTE3jBIn89s9V_fBytv-aJMAZvCd3N9GSpPR573qXowRKOLmm0d0GDA5yrRJJJcCkOIGsTtncJ09WdT1Y1TK7gvZzuJTWhfYI7R42TUGgDVZ0ICDB-JCF8KvMA71XlMYvoywLH33bVH9qbsRhAIkaEN12G9zGUoTBFaVyowkduha7wF7xWfMg-LiCsyaLfIPeIrgU_1i0)
 <details>
@@ -153,19 +148,22 @@ deactivate Client
 ```diff
 Action item
 - Need to define message structure
-- What to be an ID
 ```
-Client -> Server (Login request message)
+Client -> Server (Conference call information request message)
 ```diff
 Data
-+ ID (email address, name, ...)
-+ password
-+ IP address
++ message type (conference call information request)
++ ID
 ```
-Server -> Client (Login response message)
+Server -> Client (Conference call information response message)
 ```diff
 Data
-+ Login status (Success/Failure)
++ Message type (Login response)
++ Message status (Login response status : Valid/Invalid)
++ if status is valid, then Structure of below information (i.e. for C1, all others(C2,C3,C4) needed) [1...many]
+++ the destination client IP
+++ the destination client port (video)
+++ the destination client port (audio)
 ```
 ![img3](https://www.plantuml.com/plantuml/svg/bP11QiGm34NtEeKEq5wWYpAGrImAPGhTc-Id61GvjHIVlm6Rr4sXPR9HiFGUNxgOX-pR8hJkDOvn3UeyI8JwZwStv89CfCd1QVzjGm-jyyH3qXaPEeA78C9NdLDUWiUaVCFd1dEYC7eimT5egeKVd-_Hy0lCmWSwNOjNIwzxpMc4MPT0_F2y1uaJyVxz1c_m757mLw0JMfVvRmLRane8OZY2NBNqKKw-rZsclnqw4KquNw5odQ6xGYDxgWxH1JfjYtm1)
 <details>
