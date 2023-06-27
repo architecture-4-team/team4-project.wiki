@@ -77,7 +77,7 @@ end
 </details>
 
 ### Server - Client
-- Login from client to server (TCP 3-way handshaking omitted) [Login sequence](#Login-sequence)
+- Login from client to server (TCP 3-way handshaking omitted) [Login request](#Login-request)
 - Share conference call information from server to each client [Conference call information request](#Conference-call-information-request)
 - Start conference call command
 ```diff
@@ -93,7 +93,7 @@ Action item
 - Decide TCP/UDP
 ```
 
-## Login sequence
+## Login request
 ```diff
 Action item
 - Need to define message structure
