@@ -123,9 +123,9 @@ Server -> Client (Login response message)
 ```diff
 Data
 + message type (Login response)
-+ message status (Login status : Valid/Invalid)
++ message status (Login response: Valid/Invalid)
 ```
-![img2](https://www.plantuml.com/plantuml/svg/VOzH2i8m38RVSueUG2-m1na8Wg0W3dmlNJO2NJhRTE3jBIn89s9V_fBytv-aJMAZvCd3N9GSpPR573qXowRKOLmm0d0GDA5yrRJJJcCkOIGsTtncJ09WdT1Y1TK7gvZzuJTWhfYI7R42TUGgDVZ0ICDB-JCF8KvMA71XlMYvoywLH33bVH9qbsRhAIkaEN12G9zGUoTBFaVyowkduha7wF7xWfMg-LiCsyaLfIPeIrgU_1i0)
+![img2](https://www.plantuml.com/plantuml/svg/ZO_1IiH038RlUOeS5VG5FCY282meo2xiVMZ_NGBJJCra2hwz8yrY5G_syfSatvVChdeoRrEckQSCCYTrVie2zH-b8so14MbnSEc_CNGNdGT-AHTHFk2zeJfH6boMvBZArk3xnxy1VaMjwO8D62lNs88dc9m_Wj_hkTYKN8fsDdkKZsqOkf6uVz-6zOZhQaETYrRmpIbb6My9kI9wpqboC_oJt-iI1Xs9Hln-myfj3MzMlkxZGpYsL0pHhjlQb3y1)
 <details>
 <summary>접기/펼치기</summary>
 
@@ -143,9 +143,9 @@ activate Server
 Server -> Server: Verify Login Information
 
 alt Login Success
-    Server -> Client: Login Success Response
+    Server -> Client: Login response (Valid)
 else Login Failure
-    Server -> Client: Login Failure Response
+    Server -> Client: Login response (Invalid)
 end
 
 deactivate Server
@@ -171,13 +171,13 @@ Server -> Client (Conference call information response message)
 ```diff
 Data
 + Message type (Conference call information response)
-+ Message status (Conference call information response status : Valid/Invalid)
++ Message status (Conference call information response : Valid/Invalid)
 + if status is valid, then Structure of below information included (i.e. for C1, all others(C2,C3,C4) needed) [1...many]
 ++ the destination client IP
 ++ the destination client port (video)
 ++ the destination client port (audio)
 ```
-![img3](https://www.plantuml.com/plantuml/svg/bP11QiGm34NtEeKEq5wWYpAGrImAPGhTc-Id61GvjHIVlm6Rr4sXPR9HiFGUNxgOX-pR8hJkDOvn3UeyI8JwZwStv89CfCd1QVzjGm-jyyH3qXaPEeA78C9NdLDUWiUaVCFd1dEYC7eimT5egeKVd-_Hy0lCmWSwNOjNIwzxpMc4MPT0_F2y1uaJyVxz1c_m757mLw0JMfVvRmLRane8OZY2NBNqKKw-rZsclnqw4KquNw5odQ6xGYDxgWxH1JfjYtm1)
+![img3](https://www.plantuml.com/plantuml/svg/dP11IyGm48Nlyolcw8B-0G-oqDCU15d1UsZVwa0wgPbf_Vi66qkge6Wk4v9vttipH_EGVHuZJQLABrDGvouAr7TFZyWBCf4c1wTohKtNzUUMkwGNP6WFxaACVD9BocDmISfdlCum9mgzon8SdnPhuPkxls3u7cRX6GsknbjBYtl8gOTPao3wndaAKGRYShuBp_0iMF1JeBsqplJR23ObDV3LX_c1tyHVM1ecec5BUDAbPlo_KMKS23eG3VYwj9NMShUbLKQhgarqBBHvZEy0)
 <details>
 <summary>접기/펼치기</summary>
 
@@ -196,9 +196,9 @@ Server -> Server: Process Request
 
 alt Request Valid
     Server -> Server: Retrieve Conference Call Information
-    Server -> Client: Conference Call Information Response
+    Server -> Client: Conference Call Information Response (Valid) with information
 else Request Invalid
-    Server -> Client: Invalid Request Response
+    Server -> Client: Conference Call Information Response (Invalid)
 end
 
 deactivate Server
@@ -226,7 +226,7 @@ Data
 + Message type (conference call start command)
 + Message status (conference call start command status : Valid/Invalid)
 ```
-![img4](https://www.plantuml.com/plantuml/svg/ZP71IiOm48Jl-nJx0Fe27gJGamT1B7WFwIY1kAd9jizlQc8JAuM_botTcMycpP3KH5q_FIrvEkiM8ygZTn3zysb2t12992WuvDSgkgkR1nw3l2D2B7WqtlEqa_aLNokI4XchRZEANtWPVFzu6u2VaPBvG0UgbSheGIynsApkidtZl1dlPkBy_3FMn5EFaxRqlcgxxVISbPOW2GIVS2G_oS_sWbUtXxenP2QQSJvsyJL2T-pgRAxsruTCss_x6m00)
+![img4](https://www.plantuml.com/plantuml/svg/dP71IiOm48Jl-nHxLD0Ny225ddeGn8Bta8uIY9kQRFlyfgOnjIBy_BrisSn-C-nsIKtKvSFJdAkpRZQYt7i7qL-j4N5599AWu91_Tz7T_lB0VP0tH8W5zyPx7ZSol-1pGL8YOzMjHb7XfV3zusK0Va9AvXqDL2ELSWGzns2p-k3j6-VLU3SHv-_lO74yvJXfI-x_qwOvI0BVh9lFBS4d_7WFyjszaZX8PSf4DE6yYC9fnBQ8ocXJxGvTfkNxVm40)
 <details>
 <summary>접기/펼치기</summary>
 
