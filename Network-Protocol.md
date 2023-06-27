@@ -97,17 +97,12 @@ end
 - Share conference call information from server to each client [Conference call information request](#Conference-call-information-request)
 - Start conference call command [Conference call start request](#Conference-call-start-request)
 - Terminate conference call command [Conference call terminate request](#Conference-call-terminate-request)
-```diff
-possible command
-! Start
-! Do not Start(?)
-! Terminate conference call
-```
 
 ### Client - Client
+- Similar with Demo
 ```diff
 Action item
-- Decide TCP/UDP
+- Decide TCP/UDP for each video and audio
 ```
 
 ## Login request
