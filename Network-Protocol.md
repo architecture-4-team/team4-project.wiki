@@ -88,12 +88,16 @@ Data
 ```
 - Start conference call command
 ```diff
-- Action item : Server needs to arbitrate the conference call connection sequence
+possible command
+! Start
+! Do not Start(?)
+! Terminate conference call
 ```
 
 ### Client - Client
 ```diff
-- Action item : Decide TCP/UDP
+Action item
+- Decide TCP/UDP
 ```
 
 ## Login sequence
