@@ -1,6 +1,6 @@
 ## Conference call sequence
 ### Normal condition command flow
-![img1](https://www.plantuml.com/plantuml/svg/dPH1Rzim38Nl_XKyRa2B8PPEFHGjiiCA34E0TDjPiEbCW4rcafAX_twA4iMegxgoBgr3lyVF59xuO9qoxZ3qrTx_rutUAtAmHND4ywgqxZMIMoLgTQ8c4ZLPLPScS7j_GTp1TzvfWW6jLJk4Jy_hpUUBhCwJYJoP_4XM4Ji4zkyliflhpB-LTffsqB41rVVGC7Lea1g49lmEkbEPi76QgK9guTGlEV9wOjVKCHZyUq3hghF8ooFzBXvp_1uH7oGyRK1vqeQD2n_tIxV8Du-7LlFa90lfTQIlokcYc2xUqEl5T5bCb-_JnHpzmpXjUK1eiLSleSUQoNgtYUz1MVZ6rYqBKRZ7rrbKx-3ncamBVzGHmxHcK26WYPXjGuTfjWtQFPF5C5KY7qKsKMQJUJRiBGAnWnTqftFMlWcsgP5_U94j6RlSAigjCj-Ar5OX1FFdvHyQZKTiOy9kxyTxVzvcOxf3vuHmVFdbdF-VNyVD4tMhztJJXYANBER9OZ5PvfBbF5dcaklScUkbCzUvP9bBpfevWonooM81UVviaDgvRVpKnKVufyY1Ot1e1atAdM_BeZqyUb_jubZLJC3Tz3wcLjDpxBDqDPLRHRbLvbdZQdhmVmv3_ny0)
+![img1](https://www.plantuml.com/plantuml/svg/fPR1Rjim38RlVWeUDw3544kd7eeMsM45XY50kkuiM4mcG9OoISxGjvzaMt6NAexaNbgRvizF97uHUR2E6TUriZhu_w8H1wOSRD4SqVmNMak1ogqIiJeH8uaOhQgn2DpUZuWx-AxtGa6Brh8zmgVdzURpc5RdfP6yD7ejhLBQ8MZ_VKoxEVNyYmadr1vssW2J4XgjTcXGDGXD_zxdXR32nWcjAbGSGhrao-ipkL0x3GR_T6XTDIJvz4Y_YsEEvo7nWSBJ1fWdRRHn_U5U14TzyzXneTEJBANNaRvQJYUBwUGTlIwcqyLqUfbEhjDdxBJLBG97oLv3ZN0ewzKcVWTcuPkshin4_Jq-zSAaWyUJCotyPaVikpKj2mPDsMmRAhppja5xqChYq5N27qjaP9cCvibGMWo3WrTqOSx25q6UQlc7JxBBsbug9SkbD5-AYbV115VcvHyQWKVaqM6tzzEz7xRPvEw-SY9n-lXbyF_FhzFcYNchItdd1KakcSoJIJ6PvfBfF9dcaklSdklIdkjSCiqYP_ISIoQvP596dfaDAZwtZPzsyH7-CkN0QN1eMg6O6svBsHwUj74NIwqFy3o6XLPWkwP1QtUTX4uv8M7w3P5QKb6ARrbhh_7lRSiKZsCxFzkCyeL9mI_ija9Y_M4YUQCxMrL98lamaHOIQJ4ncEx1_-bQ-Gy0)
 <details>
 <summary>접기/펼치기</summary>
 
@@ -78,11 +78,15 @@ If Client1 want to terminate call
 end note
 
 Client1 -> Server: Conference call terminate request
-alt termination of conference call
-Server -> Client1: Terminate conference call response(TCP)
-Server -> Client2: Terminate conference call response(TCP)
-Server -> Client3: Terminate conference call response(TCP)
-Server -> Client4: Terminate conference call response(TCP)
+loop Termination successful until all client
+Server -> Client1: Terminate Conference Call Command(TCP)
+Client1 -> Server: Terminate Conference Call Valid(TCP)
+Server -> Client2: Terminate Conference Call Command(TCP)
+Client2 -> Server: Terminate Conference Call Valid(TCP)
+Server -> Client3: Terminate conference call Command(TCP)
+Client3 -> Server: Terminate Conference Call Valid(TCP)
+Server -> Client4: Terminate conference call Command(TCP)
+Client4 -> Server: Terminate Conference Call Valid(TCP)
 end
 @enduml
 ```
@@ -227,7 +231,7 @@ Data
 + Message type (conference call start response)
 + Message status (conference call start response status : Valid/Invalid)
 ```
-![img3](https://www.plantuml.com/plantuml/svg/ZP71IiOm48Jl-nJx0Fe27gJGamT1B7WFwIY1kAd9jizlQc8JAuM_botTcMycpP3KH5q_FIrvEkiM8ygZTn3zysb2t12992WuvDSgkgkR1nw3l2D2B7WqtlEqa_aLNokI4XchRZEANtWPVFzu6u2VaPBvG0UgbSheGIynsApkidtZl1dlPkBy_3FMn5EFaxRqlcgxxVISbPOW2GIVS2G_oS_sWbUtXxenP2QQSJvsyJL2T-pgRAxsruTCss_x6m00)
+![img4](https://www.plantuml.com/plantuml/svg/ZP71IiOm48Jl-nJx0Fe27gJGamT1B7WFwIY1kAd9jizlQc8JAuM_botTcMycpP3KH5q_FIrvEkiM8ygZTn3zysb2t12992WuvDSgkgkR1nw3l2D2B7WqtlEqa_aLNokI4XchRZEANtWPVFzu6u2VaPBvG0UgbSheGIynsApkidtZl1dlPkBy_3FMn5EFaxRqlcgxxVISbPOW2GIVS2G_oS_sWbUtXxenP2QQSJvsyJL2T-pgRAxsruTCss_x6m00)
 <details>
 <summary>접기/펼치기</summary>
 
@@ -256,7 +260,6 @@ Client -> Client: Process Response
 
 deactivate Client
 @enduml
-
 ```
 </details>
 
@@ -283,6 +286,38 @@ Data
 + message type (conference call terminate status : Valid/Invalid)
 + ID
 ```
-![img3](https://www.plantuml.com/plantuml/svg/ZP71IiOm48Jl-nJx0Fe27gJGamT1B7WFwIY1kAd9jizlQc8JAuM_botTcMycpP3KH5q_FIrvEkiM8ygZTn3zysb2t12992WuvDSgkgkR1nw3l2D2B7WqtlEqa_aLNokI4XchRZEANtWPVFzu6u2VaPBvG0UgbSheGIynsApkidtZl1dlPkBy_3FMn5EFaxRqlcgxxVISbPOW2GIVS2G_oS_sWbUtXxenP2QQSJvsyJL2T-pgRAxsruTCss_x6m00)
+![img5](https://www.plantuml.com/plantuml/svg/bLB1JiCm3BtdAtm42Nw00veqYHiIslW1ath8akkKnAd4t-FGGjV32il5ZltytekLNJ7CLdi9WqUEFA0Qx8L9RLKwKXufXw3929AdC-XkxZp0A-MU5RszJtgYJ1ezHH4uq4UbOY5WD1uROXQO0jm__fy4dgaKVASpijdQ5Cx9NdAAZbxq9QNXLuAJGgcn8KvLeAgnG5EAaxc5RxAvOSxlVO_QRRpmRvA0OYjpnyNSsoVWZo_mStbnRV10fJhNpOZ2tUttmDPo6ZYG55gHF24BTLUeiLwbfrteQBskIzMTbziN_G80)
+<details>
+<summary>접기/펼치기</summary>
 
+```plantuml
+@startuml
+participant Client
+participant Server
+
+note over Client, Server: Terminate Conference Call Request
+
+activate Client
+Client -> Server: Terminate Conference Call Request Message
+
+activate Server
+Server -> Server: Process Request
+
+loop Termination successful until all client
+Server -> Client: Terminate Conference Call Command
+
+activate Client
+Client -> Client: Terminate Conference Call
+alt Termination Successful by a client
+    Client -> Server: Termination Result (valid)
+    Server -> Server: Process Result
+else Termination Failed
+    Client -> Server: Termination Result (invalid)
+    Server -> Server: Process Result
+end
+deactivate Client
+end
+deactivate Client
+@enduml
+```
 </details>
