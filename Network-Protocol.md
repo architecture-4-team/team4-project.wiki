@@ -79,7 +79,7 @@ end
 ### Server - Client
 - Login from client to server (TCP 3-way handshaking omitted) [Login request](#Login-request)
 - Share conference call information from server to each client [Conference call information request](#Conference-call-information-request)
-- Start conference call command
+- Start conference call command [Conference call start request](#Conference-call-start-request)
 ```diff
 possible command
 ! Start
@@ -158,8 +158,8 @@ Data
 Server -> Client (Conference call information response message)
 ```diff
 Data
-+ Message type (Login response)
-+ Message status (Login response status : Valid/Invalid)
++ Message type (Conference call information response)
++ Message status (Conference call information response status : Valid/Invalid)
 + if status is valid, then Structure of below information included (i.e. for C1, all others(C2,C3,C4) needed) [1...many]
 ++ the destination client IP
 ++ the destination client port (video)
@@ -194,5 +194,55 @@ Client -> Client: Process Response
 
 deactivate Client
 @enduml
+```
+</details>
+
+## Conference call start request
+```diff
+Action item
+- Need to define message structure
+```
+Client -> Server (Conference call start request message)
+```diff
+Data
++ message type (conference call start request)
++ ID
+```
+Server -> Client (Conference call start response message)
+```diff
+Data
++ Message type (conference call start response)
++ Message status (conference call start response status : Valid/Invalid)
+```
+![img3](https://www.plantuml.com/plantuml/svg/ZP71IiOm48Jl-nJx0Fe27gJGamT1B7WFwIY1kAd9jizlQc8JAuM_botTcMycpP3KH5q_FIrvEkiM8ygZTn3zysb2t12992WuvDSgkgkR1nw3l2D2B7WqtlEqa_aLNokI4XchRZEANtWPVFzu6u2VaPBvG0UgbSheGIynsApkidtZl1dlPkBy_3FMn5EFaxRqlcgxxVISbPOW2GIVS2G_oS_sWbUtXxenP2QQSJvsyJL2T-pgRAxsruTCss_x6m00)
+<details>
+<summary>접기/펼치기</summary>
+
+```plantuml
+@startuml
+participant Client
+participant Server
+
+note over Client, Server: Conference Call Start Request
+
+activate Client
+Client -> Server: Conference Call Start Request Message
+
+activate Server
+Server -> Server: Process Request
+
+alt Request Valid
+    Server -> Server: Start Conference Call
+    Server -> Client: Conference Call Start valid Response
+else Request Invalid
+    Server -> Client: Invalid Request Response
+end
+
+deactivate Server
+Client -> Client: Process Response
+
+deactivate Client
+@enduml
+
 ```
 </details>
