@@ -160,7 +160,7 @@ Server -> Client (Conference call information response message)
 Data
 + Message type (Login response)
 + Message status (Login response status : Valid/Invalid)
-+ if status is valid, then Structure of below information (i.e. for C1, all others(C2,C3,C4) needed) [1...many]
++ if status is valid, then Structure of below information included (i.e. for C1, all others(C2,C3,C4) needed) [1...many]
 ++ the destination client IP
 ++ the destination client port (video)
 ++ the destination client port (audio)
