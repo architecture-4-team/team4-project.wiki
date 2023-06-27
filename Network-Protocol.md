@@ -1,6 +1,6 @@
 ## Conference call sequence
 ### Normal condition command flow
-![img1](https://www.plantuml.com/plantuml/svg/fPR1Rjim38RlVWeUDw3544kd7eeMsM45XY50kkuiM4mcG9OoISxGjvzaMt6NAexaNbgRvizF97uHUR2E6TUriZhu_w8H1wOSRD4SqVmNMak1ogqIiJeH8uaOhQgn2DpUZuWx-AxtGa6Brh8zmgVdzURpc5RdfP6yD7ejhLBQ8MZ_VKoxEVNyYmadr1vssW2J4XgjTcXGDGXD_zxdXR32nWcjAbGSGhrao-ipkL0x3GR_T6XTDIJvz4Y_YsEEvo7nWSBJ1fWdRRHn_U5U14TzyzXneTEJBANNaRvQJYUBwUGTlIwcqyLqUfbEhjDdxBJLBG97oLv3ZN0ewzKcVWTcuPkshin4_Jq-zSAaWyUJCotyPaVikpKj2mPDsMmRAhppja5xqChYq5N27qjaP9cCvibGMWo3WrTqOSx25q6UQlc7JxBBsbug9SkbD5-AYbV115VcvHyQWKVaqM6tzzEz7xRPvEw-SY9n-lXbyF_FhzFcYNchItdd1KakcSoJIJ6PvfBfF9dcaklSdklIdkjSCiqYP_ISIoQvP596dfaDAZwtZPzsyH7-CkN0QN1eMg6O6svBsHwUj74NIwqFy3o6XLPWkwP1QtUTX4uv8M7w3P5QKb6ARrbhh_7lRSiKZsCxFzkCyeL9mI_ija9Y_M4YUQCxMrL98lamaHOIQJ4ncEx1_-bQ-Gy0)
+![img1](https://www.plantuml.com/plantuml/svg/hPP1Rren3CVlxrFus4gj9bvowg5gnGv3sW69hZj7YM6HyXoMv37rs-yH232MGbxQ4y7vsp_RSWnFFWWN-iuqw-5JIxqM5621ReFk7zFKQAGmoTZQZ8rbRBnfza7W_d6FU83lTgK9ElHUh11kNgRpsxsiBPEnCXc_9cl81WGxtEzbTuUQVmeTDArWQHq8Oq1QMg93aWWoVe-whPbG1csfGLAmZPSjUNhchcbfmU7l7dreTg91dkWFgSqf7vOE76Pp40DfRbs8oRrgXVRkkLVQPZfPGMyJVL9FPzLqzX-z7KtdrNJ-FfrTfryOfuNj41GQyHPZ34dvmTkbUn0UlbaVnWrHVCU7MeG9y7oOJ0-_n0PZjQuJSK0pOvQFA6tNRREyUHL6gzjON7PCwhtPXxpvA6yq7hTDXJSCeD3e8HQgYdRCQ5FGa5f_za5_Fj8VIJLnQ1OxrPclGx-sv74uI8qRL6aYxnzFwoMK9wyXHiu8ZvTVTk_bnzU3haswoNkwyu2ibCmkazbeCYybyyjaNafkIsjknzRSbf9vARcevW8oAoMpKlBLtY2fIzjxjan7-2CeGB0Gq7MQHDYzbd5x--YRThUnTWqlUxEs1BwN4hrVzWPw2jh0yJz7Rd4bLpndPJTY9iSB4T8YkF9pK9b4-vb9iDCGiZm9zfb9yCeaU7qIkm5-Gb9zP_u2)
 <details>
 <summary>접기/펼치기</summary>
 
@@ -36,15 +36,15 @@ end note
 
 Client1 -> Server: Conference call start request
 alt All clients have information
-Server -> Client1: Start conference call response(TCP)
-Server -> Client2: Start conference call response(TCP)
-Server -> Client3: Start conference call response(TCP)
-Server -> Client4: Start conference call response(TCP)
+Server -> Client1: Conference call start command (Valid)(TCP)
+Server -> Client2: Conference call start command (Valid)(TCP)
+Server -> Client3: Conference call start command (Valid)(TCP)
+Server -> Client4: Conference call start command (Valid)(TCP)
 else not yet delivered
-Server -> Client1: Not start conference call response(TCP)
-Server -> Client2: Not start conference call response(TCP)
-Server -> Client3: Not start conference call response(TCP)
-Server -> Client4: Not start conference call response(TCP)
+Server -> Client1: Conference call start command (Invalid)(TCP)
+Server -> Client2: Conference call start command (Invalid)(TCP)
+Server -> Client3: Conference call start command (Invalid)(TCP)
+Server -> Client4: Conference call start command (Invalid)(TCP)
 end
 
 alt Start conference call response recieved
@@ -79,14 +79,14 @@ end note
 
 Client1 -> Server: Conference call terminate request
 loop Termination successful until all client
-Server -> Client1: Terminate Conference Call Command(TCP)
-Client1 -> Server: Terminate Conference Call Valid(TCP)
-Server -> Client2: Terminate Conference Call Command(TCP)
-Client2 -> Server: Terminate Conference Call Valid(TCP)
-Server -> Client3: Terminate conference call Command(TCP)
-Client3 -> Server: Terminate Conference Call Valid(TCP)
-Server -> Client4: Terminate conference call Command(TCP)
-Client4 -> Server: Terminate Conference Call Valid(TCP)
+Server -> Client1: Terminate Conference call command (Valid)(TCP)
+Client1 -> Server: Terminate Conference call response (Valid)(TCP)
+Server -> Client2: Terminate Conference call command (Valid)(TCP)
+Client2 -> Server: Terminate Conference call response (Valid)(TCP)
+Server -> Client3: Terminate conference call command (Valid)(TCP)
+Client3 -> Server: Terminate Conference call response (Valid)(TCP)
+Server -> Client4: Terminate conference call command (Valid)(TCP)
+Client4 -> Server: Terminate Conference call response (Valid)(TCP)
 end
 @enduml
 ```
@@ -245,9 +245,9 @@ Server -> Server: Process Request
 
 alt Request Valid
     Server -> Server: Start Conference Call
-    Server -> Client: Conference Call Start valid Response
+    Server -> Client: Conference Call Start Response (valid)
 else Request Invalid
-    Server -> Client: Invalid Request Response
+    Server -> Client: Conference Call Start Response (Invalid)
 end
 
 deactivate Server
@@ -274,11 +274,11 @@ Server -> Client (Conference call terminate command message)
 Data
 + Message type (conference call terminate command)
 ```
-Client -> Server (Conference call terminate status message)
+Client -> Server (Conference call terminate response message)
 ```diff
 Data
-+ message type (conference call terminate status request)
-+ message type (conference call terminate status : Valid/Invalid)
++ message type (conference call terminate response)
++ message type (conference call terminate response : Valid/Invalid)
 + ID
 ```
 ![img5](https://www.plantuml.com/plantuml/svg/bLB1JiCm3BtdAtm42Nw00veqYHiIslW1ath8akkKnAd4t-FGGjV32il5ZltytekLNJ7CLdi9WqUEFA0Qx8L9RLKwKXufXw3929AdC-XkxZp0A-MU5RszJtgYJ1ezHH4uq4UbOY5WD1uROXQO0jm__fy4dgaKVASpijdQ5Cx9NdAAZbxq9QNXLuAJGgcn8KvLeAgnG5EAaxc5RxAvOSxlVO_QRRpmRvA0OYjpnyNSsoVWZo_mStbnRV10fJhNpOZ2tUttmDPo6ZYG55gHF24BTLUeiLwbfrteQBskIzMTbziN_G80)
@@ -304,10 +304,10 @@ Server -> Client: Terminate Conference Call Command
 activate Client
 Client -> Client: Terminate Conference Call
 alt Termination Successful by a client
-    Client -> Server: Termination Result (valid)
+    Client -> Server: Termination response (valid)
     Server -> Server: Process Result
 else Termination Failed
-    Client -> Server: Termination Result (invalid)
+    Client -> Server: Termination response (invalid)
     Server -> Server: Process Result
 end
 deactivate Client
