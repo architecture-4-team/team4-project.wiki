@@ -1,6 +1,6 @@
 ## Conference call sequence
 ### Normal condition command flow
-![img1](https://www.plantuml.com/plantuml/svg/dPJDhjem48NtUOfPjj955RPNB128Bbgfgf3epzfA1ch9iQdj8F7sTKmSLAu9ZZSG9cVcynaTix6E6zUriZhxRr6BCrSE3cWkQFuhxQH0vPQ96adKQAB6gceO0elrW5Z1DtqI2bgqbfyGFlpOxJyECf8detaozafMAUqGj7y_oDv6px-vS4ATuAWDS2cXrkg81bMDK8VVGTUN5TPEQ5MXQg2VbxIyUsWNwgZ1uDyEhQjk8Y-Fz5LSSpmFZGyClkw1Uz9U6nSEzqiqgD-sNIDqOfC5T1Bfot8wBQRJTtGocywAwUmvdRwcJyJfe5k41YM_XXd-KDPtc_WUk8Klshfv8GhtUFJ2fOFjc4mBV_W5WrlJyX3GHCmEOS9ZjWtQirOMWwjKFahQQ5aRosj3QR5V75pHzNiMVWWsASlVlSYMsIvjfUMjBByLLLE544plop_K0Y_On8GjrlTxV_itkwSxJ4u8xoy_tVB_y_Ee8r6tVAPx74XpoNIQJ6UJMIwPJPDPBfdaUYPpFPDSCiiWvtlE8DDSCiqdJ-yct8MD_-XQ-Gy0)
+![img1](https://www.plantuml.com/plantuml/svg/dPH1Rzim38Nl_XKyRa2B8PPEFHGjiiCA34E0TDjPiEbCW4rcafAX_twA4iMegxgoBgr3lyVF59xuO9qoxZ3qrTx_rutUAtAmHND4ywgqxZMIMoLgTQ8c4ZLPLPScS7j_GTp1TzvfWW6jLJk4Jy_hpUUBhCwJYJoP_4XM4Ji4zkyliflhpB-LTffsqB41rVVGC7Lea1g49lmEkbEPi76QgK9guTGlEV9wOjVKCHZyUq3hghF8ooFzBXvp_1uH7oGyRK1vqeQD2n_tIxV8Du-7LlFa90lfTQIlokcYc2xUqEl5T5bCb-_JnHpzmpXjUK1eiLSleSUQoNgtYUz1MVZ6rYqBKRZ7rrbKx-3ncamBVzGHmxHcK26WYPXjGuTfjWtQFPF5C5KY7qKsKMQJUJRiBGAnWnTqftFMlWcsgP5_U94j6RlSAigjCj-Ar5OX1FFdvHyQZKTiOy9kxyTxVzvcOxf3vuHmVFdbdF-VNyVD4tMhztJJXYANBER9OZ5PvfBbF5dcaklScUkbCzUvP9bBpfevWonooM81UVviaDgvRVpKnKVufyY1Ot1e1atAdM_BeZqyUb_jubZLJC3Tz3wcLjDpxBDqDPLRHRbLvbdZQdhmVmv3_ny0)
 <details>
 <summary>접기/펼치기</summary>
 
@@ -72,6 +72,18 @@ Client3->Client4: Connect for Video(TCP)
 Client3->Client4: Video(TCP)/Audio(UDP)
 Client4->Client3: Video(TCP)/Audio(UDP)
 end
+
+note over Server, Client1
+If Client1 want to terminate call
+end note
+
+Client1 -> Server: Conference call terminate request
+alt termination of conference call
+Server -> Client1: Terminate conference call response(TCP)
+Server -> Client2: Terminate conference call response(TCP)
+Server -> Client3: Terminate conference call response(TCP)
+Server -> Client4: Terminate conference call response(TCP)
+end
 @enduml
 ```
 </details>
@@ -80,6 +92,7 @@ end
 - Login from client to server (TCP 3-way handshaking omitted) [Login request](#Login-request)
 - Share conference call information from server to each client [Conference call information request](#Conference-call-information-request)
 - Start conference call command [Conference call start request](#Conference-call-start-request)
+- Terminate conference call command [Conference call terminate request](#Conference-call-terminate-request)
 ```diff
 possible command
 ! Start
@@ -245,4 +258,31 @@ deactivate Client
 @enduml
 
 ```
+</details>
+
+## Conference call terminate request
+```diff
+Action item
+- Need to define message structure
+```
+Client -> Server (Conference call terminate request message)
+```diff
+Data
++ message type (conference call terminate request)
++ ID
+```
+Server -> Client (Conference call terminate response message)
+```diff
+Data
++ Message type (conference call terminate response)
+```
+Client -> Server (Conference call terminate status message)
+```diff
+Data
++ message type (conference call terminate status request)
++ message type (conference call terminate status : Valid/Invalid)
++ ID
+```
+![img3](https://www.plantuml.com/plantuml/svg/ZP71IiOm48Jl-nJx0Fe27gJGamT1B7WFwIY1kAd9jizlQc8JAuM_botTcMycpP3KH5q_FIrvEkiM8ygZTn3zysb2t12992WuvDSgkgkR1nw3l2D2B7WqtlEqa_aLNokI4XchRZEANtWPVFzu6u2VaPBvG0UgbSheGIynsApkidtZl1dlPkBy_3FMn5EFaxRqlcgxxVISbPOW2GIVS2G_oS_sWbUtXxenP2QQSJvsyJL2T-pgRAxsruTCss_x6m00)
+
 </details>
