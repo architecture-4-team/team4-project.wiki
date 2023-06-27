@@ -1,6 +1,6 @@
 ## Conference call sequence
 ### Normal condition command flow
-![](https://www.plantuml.com/plantuml/svg/dPJDhjem48NtUOfPjj955RPNB128Bbgfgf3epzfA1ch9iQdj8F7sTKmSLAu9ZZSG9cVcynaTix6E6zUriZhxRr6BCrSE3cWkQFuhxQH0vPQ96adKQAB6gceO0elrW5Z1DtqI2bgqbfyGFlpOxJyECf8detaozafMAUqGj7y_oDv6px-vS4ATuAWDS2cXrkg81bMDK8VVGTUN5TPEQ5MXQg2VbxIyUsWNwgZ1uDyEhQjk8Y-Fz5LSSpmFZGyClkw1Uz9U6nSEzqiqgD-sNIDqOfC5T1Bfot8wBQRJTtGocywAwUmvdRwcJyJfe5k41YM_XXd-KDPtc_WUk8Klshfv8GhtUFJ2fOFjc4mBV_W5WrlJyX3GHCmEOS9ZjWtQirOMWwjKFahQQ5aRosj3QR5V75pHzNiMVWWsASlVlSYMsIvjfUMjBByLLLE544plop_K0Y_On8GjrlTxV_itkwSxJ4u8xoy_tVB_y_Ee8r6tVAPx74XpoNIQJ6UJMIwPJPDPBfdaUYPpFPDSCiiWvtlE8DDSCiqdJ-yct8MD_-XQ-Gy0)
+![img1](https://www.plantuml.com/plantuml/svg/dPJDhjem48NtUOfPjj955RPNB128Bbgfgf3epzfA1ch9iQdj8F7sTKmSLAu9ZZSG9cVcynaTix6E6zUriZhxRr6BCrSE3cWkQFuhxQH0vPQ96adKQAB6gceO0elrW5Z1DtqI2bgqbfyGFlpOxJyECf8detaozafMAUqGj7y_oDv6px-vS4ATuAWDS2cXrkg81bMDK8VVGTUN5TPEQ5MXQg2VbxIyUsWNwgZ1uDyEhQjk8Y-Fz5LSSpmFZGyClkw1Uz9U6nSEzqiqgD-sNIDqOfC5T1Bfot8wBQRJTtGocywAwUmvdRwcJyJfe5k41YM_XXd-KDPtc_WUk8Klshfv8GhtUFJ2fOFjc4mBV_W5WrlJyX3GHCmEOS9ZjWtQirOMWwjKFahQQ5aRosj3QR5V75pHzNiMVWWsASlVlSYMsIvjfUMjBByLLLE544plop_K0Y_On8GjrlTxV_itkwSxJ4u8xoy_tVB_y_Ee8r6tVAPx74XpoNIQJ6UJMIwPJPDPBfdaUYPpFPDSCiiWvtlE8DDSCiqdJ-yct8MD_-XQ-Gy0)
 <details>
 <summary>접기/펼치기</summary>
 
@@ -77,8 +77,8 @@ end
 </details>
 
 ### Server - Client
-- Login from client to server (3-way handshaking omitted) 
-- Share conference call information from server to each client
+- Login from client to server (TCP 3-way handshaking omitted) [Login sequence](#Login-sequence)
+- Share conference call information from server to each client [Conference call information request](#Conference-call-information-request)
 ```diff
 Data
 + Structure of below information (i.e. for C1, all others(C2,C3,C4) needed)
@@ -118,8 +118,7 @@ Server -> Client (Login response message)
 Data
 + Login status (Success/Failure)
 ```
-
-![Login](https://www.plantuml.com/plantuml/svg/VOzH2i8m38RVSueUG2-m1na8Wg0W3dmlNJO2NJhRTE3jBIn89s9V_fBytv-aJMAZvCd3N9GSpPR573qXowRKOLmm0d0GDA5yrRJJJcCkOIGsTtncJ09WdT1Y1TK7gvZzuJTWhfYI7R42TUGgDVZ0ICDB-JCF8KvMA71XlMYvoywLH33bVH9qbsRhAIkaEN12G9zGUoTBFaVyowkduha7wF7xWfMg-LiCsyaLfIPeIrgU_1i0)
+![img2](https://www.plantuml.com/plantuml/svg/VOzH2i8m38RVSueUG2-m1na8Wg0W3dmlNJO2NJhRTE3jBIn89s9V_fBytv-aJMAZvCd3N9GSpPR573qXowRKOLmm0d0GDA5yrRJJJcCkOIGsTtncJ09WdT1Y1TK7gvZzuJTWhfYI7R42TUGgDVZ0ICDB-JCF8KvMA71XlMYvoywLH33bVH9qbsRhAIkaEN12G9zGUoTBFaVyowkduha7wF7xWfMg-LiCsyaLfIPeIrgU_1i0)
 <details>
 <summary>접기/펼치기</summary>
 
@@ -140,6 +139,56 @@ alt Login Success
     Server -> Client: Login Success Response
 else Login Failure
     Server -> Client: Login Failure Response
+end
+
+deactivate Server
+Client -> Client: Process Response
+
+deactivate Client
+@enduml
+```
+</details>
+
+## Conference call information request
+```diff
+Action item
+- Need to define message structure
+- What to be an ID
+```
+Client -> Server (Login request message)
+```diff
+Data
++ ID (email address, name, ...)
++ password
++ IP address
+```
+Server -> Client (Login response message)
+```diff
+Data
++ Login status (Success/Failure)
+```
+![img3](https://www.plantuml.com/plantuml/svg/bP11QiGm34NtEeKEq5wWYpAGrImAPGhTc-Id61GvjHIVlm6Rr4sXPR9HiFGUNxgOX-pR8hJkDOvn3UeyI8JwZwStv89CfCd1QVzjGm-jyyH3qXaPEeA78C9NdLDUWiUaVCFd1dEYC7eimT5egeKVd-_Hy0lCmWSwNOjNIwzxpMc4MPT0_F2y1uaJyVxz1c_m757mLw0JMfVvRmLRane8OZY2NBNqKKw-rZsclnqw4KquNw5odQ6xGYDxgWxH1JfjYtm1)
+<details>
+<summary>접기/펼치기</summary>
+
+```plantuml
+@startuml
+participant Client
+participant Server
+
+note over Client, Server: Conference Call Information Request
+
+activate Client
+Client -> Server: Conference Call Information Request Message
+
+activate Server
+Server -> Server: Process Request
+
+alt Request Valid
+    Server -> Server: Retrieve Conference Call Information
+    Server -> Client: Conference Call Information Response
+else Request Invalid
+    Server -> Client: Invalid Request Response
 end
 
 deactivate Server
