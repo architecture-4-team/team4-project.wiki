@@ -281,7 +281,7 @@ Data
 + message type (conference call terminate response : Valid/Invalid)
 + ID
 ```
-![img5](https://www.plantuml.com/plantuml/svg/bLB1JiCm3BtdAtm42Nw00veqYHiIslW1ath8akkKnAd4t-FGGjV32il5ZltytekLNJ7CLdi9WqUEFA0Qx8L9RLKwKXufXw3929AdC-XkxZp0A-MU5RszJtgYJ1ezHH4uq4UbOY5WD1uROXQO0jm__fy4dgaKVASpijdQ5Cx9NdAAZbxq9QNXLuAJGgcn8KvLeAgnG5EAaxc5RxAvOSxlVO_QRRpmRvA0OYjpnyNSsoVWZo_mStbnRV10fJhNpOZ2tUttmDPo6ZYG55gHF24BTLUeiLwbfrteQBskIzMTbziN_G80)
+![img5](https://www.plantuml.com/plantuml/svg/bP31JiCm38RlUGeVGO8Nu80cLUA6X1WlO18FMNASaZYLU7ioib9wMDbwiUNQ___btnN3R3MA6rjbpoEgmI1CQglHdl94sJbDHf1QUrgwE_rvW3VAaHMDO4Xwe4pgMuiYy4gVbOevXzvuGgFPe1UuVxnS19wf5FoWHMn6w-Mls4jElcql_fBI-6l1IQ5KVzmuL86gnW979z_X5hsEkGKtf1XHmyOB_nTnABQ2sozmxr)
 <details>
 <summary>접기/펼치기</summary>
 
