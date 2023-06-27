@@ -269,10 +269,10 @@ Data
 + message type (conference call terminate request)
 + ID
 ```
-Server -> Client (Conference call terminate response message)
+Server -> Client (Conference call terminate command message)
 ```diff
 Data
-+ Message type (conference call terminate response)
++ Message type (conference call terminate command)
 ```
 Client -> Server (Conference call terminate status message)
 ```diff
