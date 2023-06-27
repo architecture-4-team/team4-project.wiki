@@ -105,11 +105,20 @@ Action item
 Action item
 - Need to define message structure
 - What to be an ID
+```
+Client -> Server (Login request message)
+```diff
 Data
 + ID (email address, name, ...)
 + password
 + IP address
 ```
+Server -> Client (Login response message)
+```diff
+Data
++ Login status (Success/Failure)
+```
+
 ![Login](https://www.plantuml.com/plantuml/svg/VOzH2i8m38RVSueUG2-m1na8Wg0W3dmlNJO2NJhRTE3jBIn89s9V_fBytv-aJMAZvCd3N9GSpPR573qXowRKOLmm0d0GDA5yrRJJJcCkOIGsTtncJ09WdT1Y1TK7gvZzuJTWhfYI7R42TUGgDVZ0ICDB-JCF8KvMA71XlMYvoywLH33bVH9qbsRhAIkaEN12G9zGUoTBFaVyowkduha7wF7xWfMg-LiCsyaLfIPeIrgU_1i0)
 <details>
 <summary>접기/펼치기</summary>
