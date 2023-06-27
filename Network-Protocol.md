@@ -220,11 +220,11 @@ Data
 + message type (conference call start request)
 + ID
 ```
-Server -> Client (Conference call start response message)
+Server -> Client (Conference call start command message)
 ```diff
 Data
-+ Message type (conference call start response)
-+ Message status (conference call start response status : Valid/Invalid)
++ Message type (conference call start command)
++ Message status (conference call start command status : Valid/Invalid)
 ```
 ![img4](https://www.plantuml.com/plantuml/svg/ZP71IiOm48Jl-nJx0Fe27gJGamT1B7WFwIY1kAd9jizlQc8JAuM_botTcMycpP3KH5q_FIrvEkiM8ygZTn3zysb2t12992WuvDSgkgkR1nw3l2D2B7WqtlEqa_aLNokI4XchRZEANtWPVFzu6u2VaPBvG0UgbSheGIynsApkidtZl1dlPkBy_3FMn5EFaxRqlcgxxVISbPOW2GIVS2G_oS_sWbUtXxenP2QQSJvsyJL2T-pgRAxsruTCss_x6m00)
 <details>
