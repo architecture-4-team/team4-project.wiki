@@ -2,6 +2,7 @@
 * picture
   ![registration image](https://github.com/architecture-4-team/team4-project/blob/main/images-for-wiki/registration.jpg?raw=true)
 * sequence diagram
+  ![registration sequence](http://www.plantuml.com/plantuml/png/ROv12i9034NtEKNelXSGaPv1yG2X3HBGcJ7vxVdjqAoakxpyzqccW3ZMpvjaHdL-XZerSTXiJGfuw9k19KwYX_gMuJ4ITOd7M_A5x_goW0kibXs-gmRwATi4cjPHkew9t5lHQWcbHVzTchGi-xy_)
 * payload
 ```json
 {
