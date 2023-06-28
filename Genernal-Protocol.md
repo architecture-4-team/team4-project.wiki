@@ -38,7 +38,7 @@
   ![login/out picture](https://github.com/architecture-4-team/team4-project/blob/main/images-for-wiki/log_in_out.jpg?raw=true)
 * sequence diagram
 
-  ![LOGIN/LOGOUT sequence](https://www.plantuml.com/plantuml/svg/pP2zJaCn38Nt-nJM7M0gtJkWCY4aH0Venk8cBaJa9yHEMVhmE85UYHOXmKI6o8vpFlcS9GiMgS4FvyyYcHVpUVOOsyk5IM7Ez5ef6ffPXqy5mp1WbHHhs53HsaWgKBdLMJdEkAnY6DVw15SvUsTGN8eZ84F5hv_kgUo--SQeO2zmkxg-kHj0JssqsQK2O05Rvpsu21JGUK1h2p43HWiPcTzIiV0OuGoCGbzWx9GHDbLqxKv38sw7Gehxe6DZSsENvfRbeEfZIyU2gUVFtWjmDOR8zhuTLkXXuq9IIvn6-_s-r-IPOAicVfH1dnqjmdXAYvtI-qvM2wlrmqb-aqT985I2YmhyJIuA_HV1_2KNhOUbtZNuTm00)
+  ![LOGIN/LOGOUT sequence](https://www.plantuml.com/plantuml/svg/nT6zJZin303m_Px2kk7_CPJk7Q1C285w0-s6XDoS2n7v2B5JbZuypd6jLCe00yB3oOxitqNEd0Mp5E-QlqyYYMVJQN8OwicPYNxAz58e69hq5Xyp-gR18Z4KlwQikP6OeN3DaphMsAJ3qAxq22vJSjQWs1XQG8Q2nqrtbBUVj34gx0HkkwlhHGCQfMgJSmLW1Xlh7DW0vD4wmBxFn0mOUaZ8_1fp3_S1_e1Hz1dQGMbXNKHY63GqOhSefDoxZjNcQfleVPLc-xcXeQUF8uUQnze9S366g6zW35PsV-TCd69Wgd1te-eOkzrkoCanmGQj-yByebi-78pZsp6Uoa75iQv_gLljLilJjURwq2mW4OIojq71xwrBsL_O5_o32mtu_vEBqxoPwxTuzmO0)
 * payload
 ```json
 {
