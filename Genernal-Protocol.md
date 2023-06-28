@@ -1,7 +1,8 @@
 # Registration
 * sequence diagram
 * payload
- * ```
+ * 
+```json
 {
   "command": "REG",
   "contents": {
