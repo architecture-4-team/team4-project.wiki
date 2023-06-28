@@ -11,7 +11,7 @@
 
  * sequence diagram
 
-    ![registration sequence](https://www.plantuml.com/plantuml/svg/ROv12i9034NtEKNelXSGaPv1yG2X3HBGcJ7vxVdjqAoakxpyzqccW3ZMpvjaHdL-XZerSTXiJGfuw9k19KwYX_gMuJ4ITOd7M_A5x_goW0kibXs-gmRwATi4cjPHkew9t5lHQWcbHVzTchGi-xy_)
+    ![registration sequence](https://www.plantuml.com/plantuml/svg/RKyxRiCm3Drv2iAxBr0KXOSkNHlu08BCs4GSII4fdpzYh2d8flSN9xKWLkyxX6XPS5OIA8tYo2Kamy6P0OD-a2uaHnVF9u2RSFpf-0l_QMKr2SOvDV2efEPJV0IZxZf3tsE7w2ajEIb1oiqbl6u6SQDumwMMdUEh3bPA95uppt-_UCs2rRz8QK7FmKBlGp0riHtx1000)
 
  * payload
 ```json
