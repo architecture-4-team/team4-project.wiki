@@ -28,3 +28,16 @@
    }
 }
 ```
+
+# Search
+* picture
+  ![search image](https://github.com/architecture-4-team/team4-project/blob/main/images-for-wiki/search.jpg?raw=true)
+* sequence diagram
+* payload
+```json
+{
+   "command" : "LOGIN",
+   "contents" : {
+   }
+}
+```
