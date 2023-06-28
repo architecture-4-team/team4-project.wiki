@@ -2,7 +2,7 @@
 * sequence diagram
 * payload
  * 
-```json
+ * ```json
 {
   "command": "REG",
   "contents": {
