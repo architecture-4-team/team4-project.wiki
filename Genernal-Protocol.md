@@ -37,6 +37,7 @@
 * picture
   ![login/out picture](https://github.com/architecture-4-team/team4-project/blob/main/images-for-wiki/log_in_out.jpg?raw=true)
 * sequence diagram
+  ![LOGIN/LOGOUT sequence](https://www.plantuml.com/plantuml/svg/pP2zJaCn38Nt-nJM7M0gtJkWCY4aH0Venk8cBaJa9yHEMVhmE85UYHOXmKI6o8vpFlcS9GiMgS4FvyyYcHVpUVOOsyk5IM7Ez5ef6ffPXqy5mp1WbHHhs53HsaWgKBdLMJdEkAnY6DVw15SvUsTGN8eZ84F5hv_kgUo--SQeO2zmkxg-kHj0JssqsQK2O05Rvpsu21JGUK1h2p43HWiPcTzIiV0OuGoCGbzWx9GHDbLqxKv38sw7Gehxe6DZSsENvfRbeEfZIyU2gUVFtWjmDOR8zhuTLkXXuq9IIvn6-_s-r-IPOAicVfH1dnqjmdXAYvtI-qvM2wlrmqb-aqT985I2YmhyJIuA_HV1_2KNhOUbtZNuTm00)
 * payload
 ```json
 {
