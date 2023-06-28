@@ -1,7 +1,13 @@
 # Registration
 
  * picture
+    <details>
+
+    <summary>접기/펼치기</summary>
+
     ![registration image](https://github.com/architecture-4-team/team4-project/blob/main/images-for-wiki/registration.jpg?raw=true)
+
+    </details>
 
  * sequence diagram
 
