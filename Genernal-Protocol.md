@@ -50,13 +50,52 @@
 
 # Search
 * picture
-  ![search image](https://github.com/architecture-4-team/team4-project/blob/main/images-for-wiki/search.jpg?raw=true)
+
+  <details>
+
+    <summary>접기/펼치기</summary>
+
+    ![search image](https://github.com/architecture-4-team/team4-project/blob/main/images-for-wiki/search.jpg?raw=true)
+
+  </details>
+
 * sequence diagram
+
+    ![Search Diagram](https://www.plantuml.com/plantuml/png/RP1HoeCm3CVVUuhW-tS17pxSS1UOx02XXgtGrIw9mcw_Lbtfm2T3yllz4zk98klyz0QjJWpDJOWRG85Sc9Y6phg8GRSHd6BqpgAwAHGizNx9WNWvO7DxeysQzVV_rLku12LE1B9zW2YxSCydkGMLofBzcyMIrSALNZE9WgnoiQfrkJeoztNzkIRggmOAOygNE0KXCz91ziuMhuNUIVJupjxiLIgj_4YNSjEZVm00)
 * payload
 ```json
 {
-   "command" : "LOGIN",
-   "contents" : {
-   }
+  "command" : "SEARCH",
+  "contents" : {
+    "keyword": "john"  
+  }
+}
+```
+
+# Common Request / Response format
+
+## Request
+```json
+{
+  "command": "COMMAND",
+  "contents": {
+    "key1": "value1",
+    "key2": "value2",
+    "...": "..."
+  }
+}
+```
+
+## Response
+Sometimes the contents can include an array([]).
+```json
+{
+  "command": "COMMAND",
+  "response": "OK or NOK",
+  "contents": {
+    "reason": "if not ok",
+    "key": "value",
+    "...": "..."
+  }
 }
 ```
