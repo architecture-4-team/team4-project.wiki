@@ -1,18 +1,28 @@
 # Registration
-* picture
-  ![registration image](https://github.com/architecture-4-team/team4-project/blob/main/images-for-wiki/registration.jpg?raw=true)
-* sequence diagram
-  ![registration sequence](http://www.plantuml.com/plantuml/png/ROv12i9034NtEKNelXSGaPv1yG2X3HBGcJ7vxVdjqAoakxpyzqccW3ZMpvjaHdL-XZerSTXiJGfuw9k19KwYX_gMuJ4ITOd7M_A5x_goW0kibXs-gmRwATi4cjPHkew9t5lHQWcbHVzTchGi-xy_)
-* payload
+
+ * picture
+    ![registration image](https://github.com/architecture-4-team/team4-project/blob/main/images-for-wiki/registration.jpg?raw=true)
+
+ * sequence diagram
+
+    ![registration sequence](https://www.plantuml.com/plantuml/svg/ROv12i9034NtEKNelXSGaPv1yG2X3HBGcJ7vxVdjqAoakxpyzqccW3ZMpvjaHdL-XZerSTXiJGfuw9k19KwYX_gMuJ4ITOd7M_A5x_goW0kibXs-gmRwATi4cjPHkew9t5lHQWcbHVzTchGi-xy_)
+
+ * payload
 ```json
 {
-  "command": "REG",
+  "command": "REGISTRATION",
   "contents": {
-     "email" : "",
-     "password" : "",
-     "lastname" : "",
-     "firstname" : "",
-     "contactid" : "",
+     "email" : "id@gmail.com",
+     "password" : "******",
+     "lastname" : "Bond",
+     "firstname" : "James",
+     "contactid" : "dO7",
+     "verifyquestion_1" : "my favorite number",
+     "verifyanswer_1" : "1",
+     "verifyquestion_2" : "my favorite color",
+     "verifyanswer_2" : "violet",
+     "verifyquestion_3" : "name of my middle school",
+     "verifyanswer_3" : "abc middle school",
    },
 }
 ```
