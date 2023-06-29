@@ -36,10 +36,10 @@
 # Log in/out
 * picture
 
-<details>
-    <summary>접기/펼치기</summary>
-       ![login/out picture](https://github.com/architecture-4-team/team4-project/blob/main/images-for-wiki/log_in_out.jpg?raw=true)
-</details>
+    <details>
+        <summary>접기/펼치기</summary>
+           ![login/out picture](https://github.com/architecture-4-team/team4-project/blob/main/images-for-wiki/log_in_out.jpg?raw=true)
+    </details>
 
 * sequence diagram
 
