@@ -42,9 +42,23 @@
 * payload
 ```json
 {
-   "command" : "LOGIN",
-   "contents" : {
-   }
+  "command": "LOGIN",
+  "response": ["OK" | "NOT_OK]
+  "contents": {
+     "uuid" : "xxxxxxxxxxxxxxxxxxxx"
+     "email" : "id@gmail.com",
+     "password" : "******",
+	 "reason" : "NO INFORMATION"
+   },
+}
+
+{
+  "command": "LOGOUT",
+  "response": ["OK" | "NOT_OK]
+  "contents": {
+     "uuid" : "xxxxxxxxxxxxxxxxxxxx"
+     "email" : "id@gmail.com",
+   },
 }
 ```
 
