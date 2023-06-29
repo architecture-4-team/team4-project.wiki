@@ -35,7 +35,12 @@
 
 # Log in/out
 * picture
-  ![login/out picture](https://github.com/architecture-4-team/team4-project/blob/main/images-for-wiki/log_in_out.jpg?raw=true)
+
+<details>
+    <summary>접기/펼치기</summary>
+       ![login/out picture](https://github.com/architecture-4-team/team4-project/blob/main/images-for-wiki/log_in_out.jpg?raw=true)
+</details>
+
 * sequence diagram
 
   ![LOGIN/LOGOUT sequence](https://www.plantuml.com/plantuml/svg/nT6zJZin303m_Px2kk7_CPJk7Q1C285w0-s6XDoS2n7v2B5JbZuypd6jLCe00yB3oOxitqNEd0Mp5E-QlqyYYMVJQN8OwicPYNxAz58e69hq5Xyp-gR18Z4KlwQikP6OeN3DaphMsAJ3qAxq22vJSjQWs1XQG8Q2nqrtbBUVj34gx0HkkwlhHGCQfMgJSmLW1Xlh7DW0vD4wmBxFn0mOUaZ8_1fp3_S1_e1Hz1dQGMbXNKHY63GqOhSefDoxZjNcQfleVPLc-xcXeQUF8uUQnze9S366g6zW35PsV-TCd69Wgd1te-eOkzrkoCanmGQj-yByebi-78pZsp6Uoa75iQv_gLljLilJjURwq2mW4OIojq71xwrBsL_O5_o32mtu_vEBqxoPwxTuzmO0)
