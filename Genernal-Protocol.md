@@ -33,6 +33,19 @@
 }
 ```
 
+```json
+{
+  "command": "REGISTRATION",
+  "response": ["OK" | "NOT_OK]
+  "contents": {
+     "uuid" : "xxxxxxxxxxxxxxxxxxxx"
+     "email" : "id@gmail.com",
+     "password" : "******",
+     "reason" : "NO INFORMATION"
+   },
+}
+```
+
 # Log in/out
 * picture
 
