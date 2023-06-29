@@ -48,7 +48,7 @@
      "uuid" : "xxxxxxxxxxxxxxxxxxxx"
      "email" : "id@gmail.com",
      "password" : "******",
-	 "reason" : "NO INFORMATION"
+     "reason" : "NO INFORMATION"
    },
 }
 
