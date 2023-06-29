@@ -1,28 +1,42 @@
-# Experiment 7: A review of gstreamer integration with python in the Windows platform
- 
+# Experiment: Check if camera image acquisition function using gstreamer can be written using python 
 
 ## Results and recommendations 
-Drop!!
-We don't have much time for surveying this feature because there are too many dependencies and haven't built some features to use gstreamer and v4l2. etc.  
+* results
+  It was confirmed that it is possible to create an app that functions as a camera image loopback using gstreamer using Python.
+* instructions
+  1. Visit https://www.msys2.org/ and install msys2.
+  2. Visit https://packages.msys2.org/package/ and install the packages in the list below. At this time, run ucrt64 and then run the following command.
+     * ```pacman -S mingw-w64-ucrt-x86_64-gtk4```
+     * ```pacman -S mingw-w64-ucrt-x86_64-python3.11```
+     * ```pacman -S mingw-w64-ucrt-x86_64-python-gobject```
+     * ```pacman -S mingw-w64-ucrt-x86_64-gstreamer```
+     * ```pacman -S mingw-w64-ucrt-x86_64-gst-python```
+     * ```pacman -S mingw-w64-ucrt-x86_64-gst-plugin-gtk```
+     * ```pacman -S mingw-w64-ucrt-x86_64-gst-plugins-good```
+     * ```pacman -S mingw-w64-ucrt-x86_64-gst-plugin-opencv```
+     * ```pacman -S mingw-w64-ucrt-x86_64-gst-plugins-ugly```
+     * ```pacman -S mingw-w64-ucrt-x86_64-python-opencv```
 
 ## Objective 
-Check the feasibility of implementing the user application and server application in python rather than the unfamiliar C++ language. 
+Team members are not familiar with the win32 api and C++ language, so it is expected that there may not be enough speed during development. Therefore, if all team members can create camera image acquisition and gstreamer control functions with the familiar Python language at a certain level, changing the development language can be a great benefit. So, it is necessary to check whether it is possible to change the development language through this experiment.
 
 ## Status
-Canceled
+Concluded
 
 ## Expected outcomes
-N/A
+Results on whether it is possible or impossible to use gstreamer and camera with python
 
 ## Resources required
- - Windows 10/11 platform 
- - python, msys2 and gstreamer for windows.   
+Python, Windows PC
 
 ## Experiment description
- - research on the Internet for alternatives and chatgpt
+Build a python development environment and create a sample app that loops back camera images using gstreamer.
 
 ## Duration
-  N/A
+~ 6/29
 
 ## Links and references
-  N/A
+https://gstreamer.freedesktop.org/
+https://www.msys2.org/
+https://packages.msys2.org/package/
+
