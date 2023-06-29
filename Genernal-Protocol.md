@@ -36,7 +36,7 @@
 ```json
 {
   "command": "REGISTRATION",
-  "response": ["OK" || "NOT_OK"]
+  "response": ["OK" | "NOT_OK"]
   "contents": {
      "uuid" : "xxxxxxxxxxxxxxxxxxxx"
      "email" : "id@gmail.com",
