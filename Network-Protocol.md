@@ -1,11 +1,18 @@
 ## 1:1 call
 ### State machine (User application)
-![StateMachine](http://www.plantuml.com/plantuml/svg/RSx12i8m30RWUvwYPs4lu46cJd3NUHGFemqoI3DnxS6tj_d7OCekMzClVvfwIlqxvIXqtprSLHrS6uJ9FgYQePT1dswF4osbKLSECvrx4NTZJMl78A1w5aBt8cg9OaVl-PLWVwc6VHd4DBT2hgE48lPRNI-1YmRiGUQ_htGyvSY0pOJLW5EUFWLQzMEqVQ2ut8hLh257-G80)
+![StateMachine](http://www.plantuml.com/plantuml/svg/VO_FIiH03CRlUOev2_i2FSYgArWGXVKe7ieab4AQaJOZYFZkPhBKZgLucKdo-xxyESxQJPf7XjUhjt0uN8Udf8-fxmbRWIfsLf91UikQGA8qXJWHMZHqFCDA5osXIpyw7l0VQJsc2OFiwxTRF6SrDQS-POMgjZt2BbHQr_dwlRH59YYFPoSRP1r2un4iQK5d2oxehcCEBoHQSs_aK28nB6edKXp6RcAaTtMsSPqeMYE2YzJ9Gs8qKhwbN1dk1NqFAFplb3FDUIG7UuxrsDiyVnfe9QQnxEFKYtksRpYIO1xv1m00)
 <details>
 <summary>접기/펼치기</summary>
 
 ```plantuml
 @startuml
+[*] --> NotLoggedIn
+NotLoggedIn --> LoggingIn : enter credentials
+LoggingIn --> LoggedIn : valid credentials
+LoggingIn --> NotLoggedIn : invalid credentials
+LoggedIn --> LoggingOut : logout
+LoggingOut --> NotLoggedIn
+state LoggedIn {
 [*] --> Idle
 Idle --> Dialing : Dial
 Dialing --> Ringing : Call Sent
@@ -18,6 +25,7 @@ Hold --> InCall : Resume
 Hold --> Idle : End Call
 Idle --> Busy : Incoming Call
 Busy --> Idle : End Call
+}
 @enduml
 ```
 </details>
