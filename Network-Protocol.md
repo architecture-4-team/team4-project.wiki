@@ -1,3 +1,28 @@
+## 1:1 call
+### State machine (User application)
+![StateMachine](http://www.plantuml.com/plantuml/svg/RSx12i8m30RWUvwYPs4lu46cJd3NUHGFemqoI3DnxS6tj_d7OCekMzClVvfwIlqxvIXqtprSLHrS6uJ9FgYQePT1dswF4osbKLSECvrx4NTZJMl78A1w5aBt8cg9OaVl-PLWVwc6VHd4DBT2hgE48lPRNI-1YmRiGUQ_htGyvSY0pOJLW5EUFWLQzMEqVQ2ut8hLh257-G80)
+<details>
+<summary>접기/펼치기</summary>
+
+```plantuml
+@startuml
+[*] --> Idle
+Idle --> Dialing : Dial
+Dialing --> Ringing : Call Sent
+Dialing --> Idle : Cancel
+Ringing --> InCall : Accept
+Ringing --> Idle : Decline
+InCall --> Hold : Hold
+InCall --> Idle : End Call
+Hold --> InCall : Resume
+Hold --> Idle : End Call
+Idle --> Busy : Incoming Call
+Busy --> Idle : End Call
+@enduml
+```
+</details>
+
+
 ## Conference call sequence
 ### Normal condition command flow
 ![img1](https://www.plantuml.com/plantuml/svg/hPP1Rren3CVlxrFus4gj9bvowg5gnGv3sW69hZj7YM6HyXoMv37rs-yH232MGbxQ4y7vsp_RSWnFFWWN-iuqw-5JIxqM5621ReFk7zFKQAGmoTZQZ8rbRBnfza7W_d6FU83lTgK9ElHUh11kNgRpsxsiBPEnCXc_9cl81WGxtEzbTuUQVmeTDArWQHq8Oq1QMg93aWWoVe-whPbG1csfGLAmZPSjUNhchcbfmU7l7dreTg91dkWFgSqf7vOE76Pp40DfRbs8oRrgXVRkkLVQPZfPGMyJVL9FPzLqzX-z7KtdrNJ-FfrTfryOfuNj41GQyHPZ34dvmTkbUn0UlbaVnWrHVCU7MeG9y7oOJ0-_n0PZjQuJSK0pOvQFA6tNRREyUHL6gzjON7PCwhtPXxpvA6yq7hTDXJSCeD3e8HQgYdRCQ5FGa5f_za5_Fj8VIJLnQ1OxrPclGx-sv74uI8qRL6aYxnzFwoMK9wyXHiu8ZvTVTk_bnzU3haswoNkwyu2ibCmkazbeCYybyyjaNafkIsjknzRSbf9vARcevW8oAoMpKlBLtY2fIzjxjan7-2CeGB0Gq7MQHDYzbd5x--YRThUnTWqlUxEs1BwN4hrVzWPw2jh0yJz7Rd4bLpndPJTY9iSB4T8YkF9pK9b4-vb9iDCGiZm9zfb9yCeaU7qIkm5-Gb9zP_u2)
