@@ -1,5 +1,6 @@
 ## Jitter Buffer
 
+[Web Link](https://gstreamer.freedesktop.org/documentation/rtpmanager/rtpjitterbuffer.html?gi-language=c)
 
 rtpjitterbuffer 요소에는 다양한 속성들이 있으며, RTP 스트림의 패킷 지연을 관리하고 제어하기 위해 사용됩니다. 주요한 몇 가지 속성들을 설명해드리겠습니다:
 
