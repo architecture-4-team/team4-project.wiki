@@ -51,3 +51,29 @@ CREATE TABLE IF NOT EXISTS `rooms` (
 
 CREATE INDEX `idx_users_contact_id` ON `users` (`contact_id`);
 ```
+
+## Docker compose yml
+```yaml
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      TZ: Asia/Seoul
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ./mysql/db:/var/lib/mysql
+      - /etc/timezone:/etc/timezone:ro      # ubuntu os
+      - /etc/localtime:/etc/localtime:ro    # cent, mac os
+      - ./mysql/initdb.d/:/docker-entrypoint-initdb.d/
+```
