@@ -42,7 +42,8 @@ CREATE TABLE IF NOT EXISTS `users` (
 CREATE TABLE IF NOT EXISTS `rooms` (
     `room_id` varchar(64)  NOT NULL ,
     `uuid` varchar(64)  NOT NULL ,
-    `port` integer  NOT NULL DEFAULT 10001,
+    `aport` integer  DEFAULT 10001,
+    `vport` integer  DEFAULT 10002,
     `created_at` timestamp  DEFAULT current_timestamp,
     `updated_at` timestamp  DEFAULT current_timestamp ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`room_id`),
@@ -61,18 +62,16 @@ services:
     image: mysql:8.0
     container_name: mysql
     ports:
-      - "3306:3306"
+      - ${HOST_PORT}:${CONTAINER_PORT}
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DATABASE}
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
       TZ: Asia/Seoul
-    command:
-      - --character-set-server=utf8mb4
-      - --collation-server=utf8mb4_unicode_ci
     volumes:
       - ./mysql/db:/var/lib/mysql
+      - ./mysql/conf.d/:/etc/mysql/conf.d/
       - /etc/timezone:/etc/timezone:ro      # ubuntu os
       - /etc/localtime:/etc/localtime:ro    # cent, mac os
       - ./mysql/initdb.d/:/docker-entrypoint-initdb.d/
