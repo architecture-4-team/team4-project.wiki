@@ -1,4 +1,8 @@
 ## Jitter Buffer
+```
+Jitter관련 각종 설정 및 solution
+This element reorders and removes duplicate RTP packets as they are received from a network source.
+```
 
 [Web Link](https://gstreamer.freedesktop.org/documentation/rtpmanager/rtpjitterbuffer.html?gi-language=c)
 
