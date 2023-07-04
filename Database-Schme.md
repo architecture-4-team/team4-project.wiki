@@ -2,7 +2,7 @@
 ## By external tools
 coded by [QuickDBD](https://app.quickdatabasediagrams.com/#/)
 ```
-users
+user_table
 -
 uuid PK varchar
 contact_id varchar INDEX
@@ -11,10 +11,11 @@ password varchar
 firstname varchar
 lastname varchar
 ip varchar
+status integer default=1
 created_at timestamp default=current_timestamp
 updated_at timestamp default=current_timestamp
 
-rooms
+room_table
 -
 room_id PK varchar
 uuid varchar FK >- users.uuid
@@ -26,7 +27,7 @@ updated_at timestamp default=current_timestamp
 ## MySQL query
 "ON UPDATE CURRENT_TIMESTAMP" and "ON DELETE CASCADE" are updated manually.
 ```sql
-CREATE TABLE IF NOT EXISTS `users` (
+CREATE TABLE IF NOT EXISTS `user_table` (
     `uuid` varchar(64)  NOT NULL ,
     `contact_id` varchar(256)  NOT NULL ,
     `email` varchar(64)  NOT NULL ,
@@ -34,12 +35,13 @@ CREATE TABLE IF NOT EXISTS `users` (
     `firstname` varchar(32)  NOT NULL ,
     `lastname` varchar(32)  NOT NULL ,
     `ip` varchar(32)  NOT NULL ,
+    `status` tinyint  DEFAULT 1,
     `created_at` timestamp  DEFAULT current_timestamp,
     `updated_at` timestamp  DEFAULT current_timestamp ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`uuid`)
 );
 
-CREATE TABLE IF NOT EXISTS `rooms` (
+CREATE TABLE IF NOT EXISTS `room_table` (
     `room_id` varchar(64)  NOT NULL ,
     `uuid` varchar(64)  NOT NULL ,
     `aport` integer  DEFAULT 10001,
@@ -47,10 +49,10 @@ CREATE TABLE IF NOT EXISTS `rooms` (
     `created_at` timestamp  DEFAULT current_timestamp,
     `updated_at` timestamp  DEFAULT current_timestamp ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`room_id`),
-    FOREIGN KEY (`uuid`) REFERENCES `users` (`uuid`) ON DELETE CASCADE
+    FOREIGN KEY (`uuid`) REFERENCES `user_table` (`uuid`) ON DELETE CASCADE
 );
 
-CREATE INDEX `idx_users_contact_id` ON `users` (`contact_id`);
+CREATE INDEX `idx_users_contact_id` ON `user_table` (`contact_id`);
 ```
 
 ## Docker compose yml
