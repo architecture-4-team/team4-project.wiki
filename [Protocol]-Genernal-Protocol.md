@@ -119,7 +119,7 @@
     "command": "INVITE",
     "contents": {
         "uuid": "src_uuid",
-        "target": "dst_uuid"
+        "target": "dst_contact_id"
     }
 }
 ```
@@ -231,7 +231,6 @@
 {
     "command": "BYE",
     "contents": {
-        "contat_id": "left_user_id"
     }
 }
 ```
