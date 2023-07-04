@@ -104,13 +104,151 @@
 }
 ```
 
+# Call
+## Invite
+<table>
+<tr>
+<td>To Server</td>
+<td>From Server</td>
+</tr>
+<tr>
+<td>
+
+```json
+{
+    "command": "INVITE",
+    "contents": {
+        "uuid": "src_uuid",
+        "target": "dst_uuid"
+    }
+}
+```
+
+</td>
+<td>
+
+```json
+{
+    "command": "INVITE",
+    "contents": {
+        "contact_id": "src_contact_id"
+    }
+}
+```
+
+</td>
+</tr>
+</table>
+
+## Accept
+<table>
+<tr>
+<td>To Server</td>
+<td>From Server</td>
+</tr>
+<tr>
+<td>
+
+```json
+{
+    "command": "ACCEPT",
+    "contents": {
+        "uuid": "own_uuid"
+    }
+}
+```
+
+</td>
+<td>
+
+```json
+{
+    "command": "ACCEPT",
+    "contents": {
+    }
+}
+```
+
+</td>
+</tr>
+</table>
+
+## Cancel
+<table>
+<tr>
+<td>To Server</td>
+<td>From Server</td>
+</tr>
+<tr>
+<td>
+
+```json
+{
+    "command": "CANCEL",
+    "contents": {
+        "uuid": "own_uuid"
+    }
+}
+```
+
+</td>
+<td>
+
+```json
+{
+    "command": "CANCEL",
+    "contents": {
+    }
+}
+```
+
+</td>
+</tr>
+</table>
+
+## Bye
+<table>
+<tr>
+<td>To Server</td>
+<td>From Server</td>
+</tr>
+<tr>
+<td>
+
+```json
+{
+    "command": "BYE",
+    "contents": {
+        "uuid": "own_uuid"
+    }
+}
+```
+
+</td>
+<td>
+
+```json
+{
+    "command": "BYE",
+    "contents": {
+        "contat_id": "left_user_id"
+    }
+}
+```
+
+</td>
+</tr>
+</table>
+
 # Common Request / Response format
 
 ## Request
 ```json
+// uuid is mandatory except register and login.
 {
   "command": "COMMAND",
   "contents": {
+    "uuid": "xxxxxx",
     "key1": "value1",
     "key2": "value2",
     "...": "..."
