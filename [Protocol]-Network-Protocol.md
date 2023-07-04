@@ -1,8 +1,10 @@
 ## 1:1 call
-### State machine (User application)
-![StateMachine](http://www.plantuml.com/plantuml/svg/VO_FIiH03CRlUOev2_i2FSYgArWGXVKe7ieab4AQaJOZYFZkPhBKZgLucKdo-xxyESxQJPf7XjUhjt0uN8Udf8-fxmbRWIfsLf91UikQGA8qXJWHMZHqFCDA5osXIpyw7l0VQJsc2OFiwxTRF6SrDQS-POMgjZt2BbHQr_dwlRH59YYFPoSRP1r2un4iQK5d2oxehcCEBoHQSs_aK28nB6edKXp6RcAaTtMsSPqeMYE2YzJ9Gs8qKhwbN1dk1NqFAFplb3FDUIG7UuxrsDiyVnfe9QQnxEFKYtksRpYIO1xv1m00)
+| State machine  | Sequence diagram |
+| ------------- | ------------- |
+| <img src="http://www.plantuml.com/plantuml/svg/VO_FIiH03CRlUOev2_i2FSYgArWGXVKe7ieab4AQaJOZYFZkPhBKZgLucKdo-xxyESxQJPf7XjUhjt0uN8Udf8-fxmbRWIfsLf91UikQGA8qXJWHMZHqFCDA5osXIpyw7l0VQJsc2OFiwxTRF6SrDQS-POMgjZt2BbHQr_dwlRH59YYFPoSRP1r2un4iQK5d2oxehcCEBoHQSs_aK28nB6edKXp6RcAaTtMsSPqeMYE2YzJ9Gs8qKhwbN1dk1NqFAFplb3FDUIG7UuxrsDiyVnfe9QQnxEFKYtksRpYIO1xv1m00" width="450" alt="StateMachine"> | <img src="http://www.plantuml.com/plantuml/png/bPB1IiGm48RlUOgXTm_9qODi33aio2AuAtWSqZb4OWt9kC_lHDVIHgjuQUZm_VytBTbLni9lBqbbEME86IU6azM05OPJfG8svnG3SdoTG0yhxe7AcKeNDJz7pQ1KwxswkSIkONzut1-zmi3nZ4nVTPz70wLifaRgkVbTC8M90KEWp10m9GLjkfHPv_pzKUPz3S1Ig1VaToMbIb3ecSAMnjc3ytVhi22zPGPf6jlkRVRH23AWKV3kNzq--JztDnTiQt4XUeVvhqF_uf1FsSb3RjCx" alt="Sequence diagram"> |
+
 <details>
-<summary>접기/펼치기</summary>
+<summary>State Diagram 접기/펼치기</summary>
 
 ```plantuml
 @startuml
@@ -30,6 +32,44 @@ Busy --> Idle : End Call
 ```
 </details>
 
+<details>
+<summary>Sequence Diagram 접기/펼치기</summary>
+
+```plantuml
+@startuml
+participant UA1 as "User Application 1"
+participant Server
+participant UA2 as "User Application 2"
+
+UA1 -> Server: INVITE
+activate Server
+Server -> UA2: INVITE
+deactivate Server
+activate UA2
+alt accept call
+  UA2 -> Server: ACCEPT
+  activate Server
+  Server -> UA1: ACCEPT
+  deactivate Server
+else reject call
+  UA2 -> Server: CANCEL
+  deactivate UA2
+  Server -> UA1: CANCEL
+end
+alt UA1 call ended
+  UA1 -> Server: BYE
+  activate Server
+  Server -> UA2: BYE
+  deactivate Server
+else UA2 call ended
+  UA2 -> Server: BYE
+  activate Server
+  Server -> UA1: BYE
+  deactivate Server
+end
+@enduml
+```
+</details>
 
 ## Conference call sequence
 ### Normal condition command flow
