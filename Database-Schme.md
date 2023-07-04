@@ -1,4 +1,5 @@
 # Schema
+![QuickDBD-export](https://github.com/architecture-4-team/team4-project/assets/50858802/6b344fef-e43c-42de-8d94-c4d4f78a72ae)
 ## By external tools
 coded by [QuickDBD](https://app.quickdatabasediagrams.com/#/)
 ```
