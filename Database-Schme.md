@@ -19,7 +19,7 @@ updated_at timestamp default=current_timestamp
 room_table
 -
 room_id PK varchar
-uuid varchar FK >- users.uuid
+uuid varchar FK >- user_table.uuid
 aport integer default=10001
 vport integer default=10002
 created_at timestamp default=current_timestamp
