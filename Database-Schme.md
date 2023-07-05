@@ -25,8 +25,8 @@ vport integer default=10002
 created_at timestamp default=current_timestamp
 updated_at timestamp default=current_timestamp
 ```
-## MySQL
-### Create Table
+# MySQL
+## Create Table
 "ON UPDATE CURRENT_TIMESTAMP" and "ON DELETE CASCADE" are updated manually.
 ```sql
 CREATE TABLE IF NOT EXISTS `user_table` (
@@ -57,7 +57,7 @@ CREATE TABLE IF NOT EXISTS `room_table` (
 CREATE INDEX `idx_users_contact_id` ON `user_table` (`contact_id`);
 ```
 
-### Docker compose yml
+## Docker compose yml
 ```yaml
 version: '3.8'
 
@@ -81,8 +81,8 @@ services:
       - ./mysql/initdb.d/:/docker-entrypoint-initdb.d/
 ```
 
-## SQLite
-### Create Table
+# SQLite
+## Create Table
 ```sql
 CREATE TABLE IF NOT EXISTS `user_table` (
     `uuid` varchar(64)  NOT NULL ,
@@ -112,8 +112,8 @@ CREATE TABLE IF NOT EXISTS `room_table` (
 CREATE INDEX `idx_users_contact_id` ON `user_table` (`contact_id`);
 ```
 
-## Init for testing
-### Insert records
+# Query for testing
+## Insert
 ```sql
 INSERT INTO user_table(uuid, contact_id, email, password, firstname, lastname, ip, status, summary)
 VALUES('user_01', 'test1@lge.com', 'test1@lge.com', 'qwerty', 'Bumsoo', 'Kim', '192.168.2.4', 1, 'test1@lge.com BumSoo Kim');
