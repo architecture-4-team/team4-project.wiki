@@ -25,7 +25,8 @@ vport integer default=10002
 created_at timestamp default=current_timestamp
 updated_at timestamp default=current_timestamp
 ```
-## MySQL query
+## MySQL
+### Create Table
 "ON UPDATE CURRENT_TIMESTAMP" and "ON DELETE CASCADE" are updated manually.
 ```sql
 CREATE TABLE IF NOT EXISTS `user_table` (
@@ -56,7 +57,7 @@ CREATE TABLE IF NOT EXISTS `room_table` (
 CREATE INDEX `idx_users_contact_id` ON `user_table` (`contact_id`);
 ```
 
-## Docker compose yml
+### Docker compose yml
 ```yaml
 version: '3.8'
 
@@ -78,4 +79,48 @@ services:
       - /etc/timezone:/etc/timezone:ro      # ubuntu os
       - /etc/localtime:/etc/localtime:ro    # cent, mac os
       - ./mysql/initdb.d/:/docker-entrypoint-initdb.d/
+```
+
+## SQLite
+### Create Table
+```sql
+CREATE TABLE IF NOT EXISTS `user_table` (
+    `uuid` varchar(64)  NOT NULL ,
+    `contact_id` varchar(256)  NOT NULL ,
+    `email` varchar(64)  NOT NULL ,
+    `password` varchar(64)  NOT NULL ,
+    `firstname` varchar(32)  NOT NULL ,
+    `lastname` varchar(32)  NOT NULL ,
+    `ip` varchar(32)  NOT NULL ,
+    `status` tinyint  DEFAULT 1,
+    `created_at` timestamp  DEFAULT current_timestamp,
+    `updated_at` timestamp  DEFAULT current_timestamp,
+    PRIMARY KEY (`uuid`)
+);
+
+CREATE TABLE IF NOT EXISTS `room_table` (
+    `room_id` varchar(64)  NOT NULL ,
+    `uuid` varchar(64)  NOT NULL ,
+    `aport` integer  DEFAULT 10001,
+    `vport` integer  DEFAULT 10002,
+    `created_at` timestamp  DEFAULT current_timestamp,
+    `updated_at` timestamp  DEFAULT current_timestamp,
+    PRIMARY KEY (`room_id`),
+    FOREIGN KEY (`uuid`) REFERENCES `user_table` (`uuid`) ON DELETE CASCADE
+);
+
+CREATE INDEX `idx_users_contact_id` ON `user_table` (`contact_id`);
+```
+
+## Init for testing
+### Insert records
+```sql
+INSERT INTO user_table(uuid, contact_id, email, password, firstname, lastname, ip, status, summary)
+VALUES('user_01', 'test1@lge.com', 'test1@lge.com', 'qwerty', 'Bumsoo', 'Kim', '192.168.2.4', 1, 'test1@lge.com BumSoo Kim');
+INSERT INTO user_table(uuid, contact_id, email, password, firstname, lastname, ip, status, summary)
+VALUES('user_02', 'test2@lge.com', 'test2@lge.com', 'qwerty', 'Ul', 'Na', '192.168.2.5', 1, 'test2@lge.com Ul Na');
+INSERT INTO user_table(uuid, contact_id, email, password, firstname, lastname, ip, status, summary)
+VALUES('user_03', 'test3@lge.com', 'test3@lge.com', 'qwerty', 'Hyosin', 'Park', '192.168.2.6', 1, 'test3@lge.com Hyosin Park');
+INSERT INTO user_table(uuid, contact_id, email, password, firstname, lastname, ip, status, summary)
+VALUES('user_04', 'test4@lge.com', 'test4@lge.com', 'qwerty', 'Soo', 'Lee', '192.168.2.7', 1, 'test4@lge.com Soo Lee');
 ```
