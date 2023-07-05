@@ -8,7 +8,7 @@ https://whimsical.com/team4-EGzVedfQx4bphfbVhiP2YK
 
 
 ### JOIN / RESET/ CHANGE PASSWORD
-![image](https://github.com/architecture-4-team/team4-project/assets/31115199/9c9c7033-7ba5-495d-8313-ded19e584292)
+![image](https://github.com/architecture-4-team/team4-project/assets/31115199/44ff51a7-9b70-4ab2-b0c5-6d08e5982ea6)
 
 
 ### MAIN
