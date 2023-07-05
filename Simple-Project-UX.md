@@ -16,7 +16,7 @@ https://whimsical.com/team4-EGzVedfQx4bphfbVhiP2YK
 
 
 ### MENU
-![image](https://github.com/architecture-4-team/team4-project/assets/31115199/0158f394-7031-4f10-b872-52310fdfa32d)
+![image](https://github.com/architecture-4-team/team4-project/assets/31115199/623f9c31-3653-45ed-bd8a-099b56aae277)
 
 
 ### COMMON POPUP
