@@ -12,7 +12,7 @@ https://whimsical.com/team4-EGzVedfQx4bphfbVhiP2YK
 
 
 ### MAIN
-![image](https://github.com/architecture-4-team/team4-project/assets/31115199/4b2e47e5-c582-4338-ac72-077f92255439)
+![image](https://github.com/architecture-4-team/team4-project/assets/31115199/6d93b3ee-c4bd-4cd5-958a-b308388df405)
 
 
 ### MENU
