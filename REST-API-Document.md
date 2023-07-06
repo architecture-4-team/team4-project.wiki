@@ -38,7 +38,7 @@
 ```json
 {
     "result": "ok / nok",
-    "contents": ""
+    "contents": {}
 }
 ```
 
@@ -119,7 +119,7 @@
 ```json
 {
     "result": "ok / nok",
-    "contents": ""
+    "contents": {}
 }
 ```
 
@@ -170,7 +170,7 @@ Add user's favorites
 ```json
 {
     "result": "ok / nok",
-    "contents": ""
+    "contents": {}
 }
 ```
 
@@ -209,7 +209,7 @@ Add user's favorites
 ```json
 {
     "result": "ok / nok",
-    "contents": ""
+    "contents": {}
 }
 ```
 
@@ -257,7 +257,7 @@ Add user's favorites
 ```json
 {
     "result": "ok / nok",
-    "contents": ""
+    "contents": {}
 }
 ```
 
