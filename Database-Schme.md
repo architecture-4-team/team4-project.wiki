@@ -106,6 +106,15 @@ CREATE TABLE IF NOT EXISTS `user_table` (
     PRIMARY KEY (`uuid`)
 );
 
+CREATE TABLE `contact_table` (
+    `owner_uuid` varchar(64)  NOT NULL,
+    `favorite_uuid` varchar(64)  NOT NULL,
+    `nickname` varchar(32)  NOT NULL,
+    `created_at` timestamp  DEFAULT current_timestamp,
+    `updated_at` timestamp  DEFAULT current_timestamp ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (`owner_uuid`) REFERENCES `user_table` (`uuid`) ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS `room_table` (
     `room_id` varchar(64)  NOT NULL ,
     `uuid` varchar(64)  NOT NULL ,
