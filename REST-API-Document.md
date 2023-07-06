@@ -79,7 +79,7 @@
 {
     "result": "ok / nok",
     "contents": {
-        "uuid": "user_uuid"
+        "response": "user_uuid"
     }
 }
 ```
