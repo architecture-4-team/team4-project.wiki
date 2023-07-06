@@ -128,15 +128,124 @@
 </table>
 
 # User
-## Contact
-### Add contact
-Add user's favorites
+## Get user list
+Get all user list
 <table>
 <tr>
-<td>Method</td><td>POST</td>
+<td>Method</td><td>GET</td>
 <tr>
 <tr>
-<td>URI</td><td>/api/contact</td>
+<td>URI</td><td>/api/user</td>
+<tr>
+<tr>
+<td>Header</td>
+<td>
+
+```json
+{
+    "Authorization": "user_uuid"
+}
+```
+
+</td>
+</tr>
+<tr>
+<td>Body</td>
+<td></td>
+</tr>
+<tr>
+<td>Response</td>
+<td>
+
+```json
+{
+    "result": "ok / nok",
+    "contents": {
+        "response": [
+            {
+                "uuid": "user_uuid",
+                "email": "asdf@lge.com",
+                "pwd": "qwer",
+                "firstname": "Gildong",
+                "lastname": "Hong",
+                "ip": "127.0.0.1?",
+                "status": 1,
+                "summary": "",
+                "question1": "answer1",
+                "question2": "answer2",
+                "question3": "answer3",
+                "contact_id": "asdf@lge.com",
+            },
+        ]
+    }
+}
+```
+
+</td>
+<tr>
+</table>
+
+## Get user
+<table>
+<tr>
+<td>Method</td><td>GET</td>
+<tr>
+<tr>
+<td>URI</td><td>/api/user/{user_uuid}</td>
+<tr>
+<tr>
+<td>Header</td>
+<td>
+
+```json
+{
+    "Authorization": "user_uuid"
+}
+```
+
+</td>
+</tr>
+<tr>
+<td>Body</td>
+<td></td>
+</tr>
+<tr>
+<td>Response</td>
+<td>
+
+```json
+{
+    "result": "ok / nok",
+    "contents": {
+        {
+            "uuid": "user_uuid",
+            "email": "asdf@lge.com",
+            "pwd": "qwer",
+            "firstname": "Gildong",
+            "lastname": "Hong",
+            "ip": "127.0.0.1?",
+            "status": 1,
+            "summary": "",
+            "question1": "answer1",
+            "question2": "answer2",
+            "question3": "answer3",
+            "contact_id": "asdf@lge.com",
+        }
+    }
+}
+```
+
+</td>
+<tr>
+</table>
+
+## Update user
+<table>
+<tr>
+<td>Method</td><td>PUT</td>
+<tr>
+<tr>
+<td>URI</td><td>/api/user/{user_uuid}</td>
 <tr>
 <tr>
 <td>Header</td>
@@ -156,8 +265,15 @@ Add user's favorites
 
 ```json
 {
-    "uuid": "dst_user_uuid",
-    "nickname": "who are you"
+    "email": "asdf@lge.com",
+    "pwd": "qwer",
+    "firstname": "Gildong",
+    "lastname": "Hong",
+    "ip": "127.0.0.1?",
+    "question1": "answer1",
+    "question2": "answer2",
+    "question3": "answer3",
+    "contact_id": "asdf@lge.com",
 }
 ```
 
@@ -178,13 +294,13 @@ Add user's favorites
 <tr>
 </table>
 
-### Delete contact (Admin)
+## Delete user (Admin)
 <table>
 <tr>
 <td>Method</td><td>DELETE</td>
 <tr>
 <tr>
-<td>URI</td><td>/api/contact/{user_uuid}</td>
+<td>URI</td><td>/api/user/{user_uuid}</td>
 <tr>
 <tr>
 <td>Header</td>
@@ -217,7 +333,7 @@ Add user's favorites
 <tr>
 </table>
 
-### Enable/Disable contact (Admin)
+## Enable/Disable contact (Admin)
 <table>
 <tr>
 <td>Method</td><td>PUT</td>
@@ -258,115 +374,6 @@ Add user's favorites
 {
     "result": "ok / nok",
     "contents": {}
-}
-```
-
-</td>
-<tr>
-</table>
-
-### Get contact list
-Get user's favorite list
-<table>
-<tr>
-<td>Method</td><td>GET</td>
-<tr>
-<tr>
-<td>URI</td><td>/api/contact</td>
-<tr>
-<tr>
-<td>Header</td>
-<td>
-
-```json
-{
-    "Authorization": "user_uuid"
-}
-```
-
-</td>
-</tr>
-<tr>
-<td>Body</td>
-<td></td>
-</tr>
-<tr>
-<td>Response</td>
-<td>
-
-```json
-{
-    "result": "ok / nok",
-    "contents": {
-        "response": [
-            {
-                "email": "asdf@lge.com",
-                "pwd": "qwer",
-                "firstname": "Gildong",
-                "lastname": "Hong",
-                "ip": "127.0.0.1?",
-                "status": 1,
-                "summary": "",
-                "question1": "answer1",
-                "question2": "answer2",
-                "question3": "answer3",
-                "contact_id": "asdf@lge.com",
-            },
-        ]
-    }
-}
-```
-
-</td>
-<tr>
-</table>
-
-### Get contact
-<table>
-<tr>
-<td>Method</td><td>GET</td>
-<tr>
-<tr>
-<td>URI</td><td>/api/contact/{dst_user_uuid}</td>
-<tr>
-<tr>
-<td>Header</td>
-<td>
-
-```json
-{
-    "Authorization": "user_uuid"
-}
-```
-
-</td>
-</tr>
-<tr>
-<td>Body</td>
-<td></td>
-</tr>
-<tr>
-<td>Response</td>
-<td>
-
-```json
-{
-    "result": "ok / nok",
-    "contents": {
-        {
-            "email": "asdf@lge.com",
-            "pwd": "qwer",
-            "firstname": "Gildong",
-            "lastname": "Hong",
-            "ip": "127.0.0.1?",
-            "status": 1,
-            "summary": "",
-            "question1": "answer1",
-            "question2": "answer2",
-            "question3": "answer3",
-            "contact_id": "asdf@lge.com",
-        }
-    }
 }
 ```
 
@@ -428,3 +435,5 @@ Get user's favorite list
 </td>
 <tr>
 </table>
+
+# Contact
