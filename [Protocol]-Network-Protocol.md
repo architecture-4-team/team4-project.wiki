@@ -1,7 +1,7 @@
 ## 1:1 call
 | State machine  | Sequence diagram |
 | ------------- | ------------- |
-| <img src="http://www.plantuml.com/plantuml/svg/VO_FIiH03CRlUOev2_i2FSYgArWGXVKe7ieab4AQaJOZYFZkPhBKZgLucKdo-xxyESxQJPf7XjUhjt0uN8Udf8-fxmbRWIfsLf91UikQGA8qXJWHMZHqFCDA5osXIpyw7l0VQJsc2OFiwxTRF6SrDQS-POMgjZt2BbHQr_dwlRH59YYFPoSRP1r2un4iQK5d2oxehcCEBoHQSs_aK28nB6edKXp6RcAaTtMsSPqeMYE2YzJ9Gs8qKhwbN1dk1NqFAFplb3FDUIG7UuxrsDiyVnfe9QQnxEFKYtksRpYIO1xv1m00" width="450" alt="StateMachine"> | <img src="http://www.plantuml.com/plantuml/png/bPB1IiGm48RlUOgXTm_9qODi33aio2AuAtWSqZb4OWt9kC_lHDVIHgjuQUZm_VytBTbLni9lBqbbEME86IU6azM05OPJfG8svnG3SdoTG0yhxe7AcKeNDJz7pQ1KwxswkSIkONzut1-zmi3nZ4nVTPz70wLifaRgkVbTC8M90KEWp10m9GLjkfHPv_pzKUPz3S1Ig1VaToMbIb3ecSAMnjc3ytVhi22zPGPf6jlkRVRH23AWKV3kNzq--JztDnTiQt4XUeVvhqF_uf1FsSb3RjCx" alt="Sequence diagram"> |
+| <img src="http://www.plantuml.com/plantuml/svg/VO_FIiH03CRlUOev2_i2FSYgArWGXVKe7ieab4AQaJOZYFZkPhBKZgLucKdo-xxyESxQJPf7XjUhjt0uN8Udf8-fxmbRWIfsLf91UikQGA8qXJWHMZHqFCDA5osXIpyw7l0VQJsc2OFiwxTRF6SrDQS-POMgjZt2BbHQr_dwlRH59YYFPoSRP1r2un4iQK5d2oxehcCEBoHQSs_aK28nB6edKXp6RcAaTtMsSPqeMYE2YzJ9Gs8qKhwbN1dk1NqFAFplb3FDUIG7UuxrsDiyVnfe9QQnxEFKYtksRpYIO1xv1m00" width="450" alt="StateMachine"> | <img src="https://www.plantuml.com/plantuml/svg/hLBBQiCm4BphAuRSUuXBBu6KfCQ7G0c5feKUDywcKP4beKUWVr_PWhgnSH_Gas1sTdPsLYiVo8NOA24e1gDZisSdRC9aBItfWDcJPuUrjPZFG1wHvfVrHtRdp52ofY2DxdYU9cIAB4E544aBLxU9YWKss-VDhXAa0c9BfPOAwM6EHoKrGm1egQcXxLkWN6_BwZxZsWI6QNtaMarAWVL1iF8y4Dn7_zurzHkZ-3Trepktf0-WCqb5UyNVJolwxPCcH9S1rJNRzEHP7JynFzDQbsNri1kPpd2svVYDwrvXOE5w99aNdihXXo2oyUKI17iocdD5QbXdNXrxZrGJbzUTWqBWnWQFOD0gX9FqkJEF-_e_xbwgWRSnLcJiRpURD36Cx6OKsNZ-fCzVvRTAJspK1m00" alt="Sequence diagram"> |
 
 <details>
 <summary>State Diagram 접기/펼치기</summary>
@@ -37,36 +37,50 @@ Busy --> Idle : End Call
 
 ```plantuml
 @startuml
-participant UA1 as "User Application 1"
-participant Server
-participant UA2 as "User Application 2"
 
-UA1 -> Server: INVITE
-activate Server
-Server -> UA2: INVITE
-deactivate Server
-activate UA2
-alt accept call
-  UA2 -> Server: ACCEPT
-  activate Server
-  Server -> UA1: ACCEPT
-  deactivate Server
-else reject call
-  UA2 -> Server: CANCEL
-  deactivate UA2
-  Server -> UA1: CANCEL
-end
-alt UA1 call ended
-  UA1 -> Server: BYE
-  activate Server
-  Server -> UA2: BYE
-  deactivate Server
-else UA2 call ended
-  UA2 -> Server: BYE
-  activate Server
-  Server -> UA1: BYE
-  deactivate Server
-end
+autonumber
+participant "User App 1" as ua1
+participant "Server Application" as sa
+participant "User App 2" as ua2
+
+ua1 -> sa : INVITE
+alt user app 2 is offline 
+    sa -> ua1 : CANCEL 
+    note over ua1 : call end
+else user app 2 is busy
+    autonumber 2
+    sa -> ua1 : CANCEL 
+    note over ua1 : call end
+else user app 2 is online and available
+    autonumber 2
+    sa -> ua2 : INVITE
+end 
+
+alt accept a call 
+    ua2 -> sa : ACCEPT
+    sa -> ua1 : ACCEPT
+else reject a call 
+    autonumber 3
+    ua2 -> sa : CANCEL
+    sa -> ua1 : CANCEL  
+    note over ua1 : call end
+end 
+
+== a phone call in progress == 
+
+alt user app 1 attempts to end this call  
+    ua1 -> sa : BYE
+    sa -> ua1 : BYE
+    sa -> ua2 : BYE
+    note over ua1 : call end
+else user app 2 attempts to end this call
+    autonumber 5
+    ua2 -> sa : BYE
+    sa -> ua2 : BYE
+    sa -> ua1 : BYE 
+    note over ua1 : call end
+end 
+
 @enduml
 ```
 </details>
