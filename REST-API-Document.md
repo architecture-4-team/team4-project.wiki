@@ -130,6 +130,7 @@
 # User
 ## Contact
 ### Add contact
+Add user's favorites
 <table>
 <tr>
 <td>Method</td><td>POST</td>
@@ -265,6 +266,7 @@
 </table>
 
 ### Get contact list
+Get user's favorite list
 <table>
 <tr>
 <td>Method</td><td>GET</td>
