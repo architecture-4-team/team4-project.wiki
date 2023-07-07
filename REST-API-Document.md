@@ -437,3 +437,153 @@ Get all user list
 </table>
 
 # Contact
+## Add contact
+<table>
+<tr>
+<td>Method</td><td>POST</td>
+<tr>
+<tr>
+<td>URI</td><td>/api/contact/{uuid}</td>
+<tr>
+<tr>
+<td>Header</td>
+<td>
+
+```json
+{
+    "Authorization": "user_uuid"
+}
+```
+
+</td>
+</tr>
+<tr>
+<td>Body</td>
+<td>
+
+```json
+{
+    "favorite_uuid": "favorite_uuid",
+    "nickname": "Hawaii"
+}
+```
+
+</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>
+
+```json
+{
+    "result": "ok / nok",
+    "contents": {}
+}
+```
+
+</td>
+<tr>
+</table>
+
+## Get contacts
+<table>
+<tr>
+<td>Method</td><td>GET</td>
+<tr>
+<tr>
+<td>URI</td><td>/api/contact/{uuid}</td>
+<tr>
+<tr>
+<td>Header</td>
+<td>
+
+```json
+{
+    "Authorization": "user_uuid"
+}
+```
+
+</td>
+</tr>
+<tr>
+<td>Body</td>
+<td></td>
+</tr>
+<tr>
+<td>Response</td>
+<td>
+
+```json
+{
+    "result": "ok",
+    "contents": [
+        {
+            "favorite_uid": {
+                "uuid": "favorite_uid",
+                "contact_id": "test1@lge.com",
+                "email": "test1@lge.com",
+                "firstname": "Bumsoo",
+                "lastname": "Kim",
+                "ip": "192.168.2.4",
+                "online": 1,
+                "enable": 1,
+                "question1": "a1",
+                "question2": "a2",
+                "question3": "a3"
+            },
+            "nickname": "Hawaii"
+        },
+    ]
+}
+```
+
+</td>
+<tr>
+</table>
+
+## Delete contact
+<table>
+<tr>
+<td>Method</td><td>DELETE</td>
+<tr>
+<tr>
+<td>URI</td><td>/api/contact/{uuid}</td>
+<tr>
+<tr>
+<td>Header</td>
+<td>
+
+```json
+{
+    "Authorization": "user_uuid"
+}
+```
+
+</td>
+</tr>
+<tr>
+<td>Body</td>
+<td>
+
+```json
+{
+    "favorite_uuid": "favorite_uuid"
+}
+```
+
+</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>
+
+```json
+{
+    "result": "ok / nok",
+    "contents": {}
+}
+```
+
+</td>
+<tr>
+</table>
