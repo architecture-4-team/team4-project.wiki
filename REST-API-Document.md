@@ -127,6 +127,50 @@
 <tr>
 </table>
 
+## Reset password
+<table>
+<tr>
+<td>Method</td><td>PUT</td>
+<tr>
+<tr>
+<td>URI</td><td>/api/reset</td>
+<tr>
+<tr>
+<td>Header</td>
+<td></td>
+</tr>
+<tr>
+<td>Body</td>
+<td>
+
+```json
+{
+    "email": "asdf@lge.com",
+    "question1": "answer1",
+    "question2": "answer2",
+    "question3": "answer3"
+}
+```
+
+</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>
+
+```json
+{
+    "result": "ok / nok",
+    "contents": {
+        "response": "one time password"
+    }
+}
+```
+
+</td>
+<tr>
+</table>
+
 # User
 ## Get user list
 Get all user list
