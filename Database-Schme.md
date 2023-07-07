@@ -149,6 +149,12 @@ CREATE INDEX `idx_users_contact_id` ON `user_table` (`contact_id`);
 # Query for testing
 ## Insert
 ```sql
+
+CREATE DATABASE studio_project CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+
+CREATE USER 'team4'@'%' IDENTIFIED BY '******' PASSWORD EXPIRE NEVER;
+GRANT ALL PRIVILEGES ON studio_project.* TO 'team4'@'%';
+
 INSERT INTO user_table(uuid, contact_id, email, pwd, firstname, lastname, ip, online, enable, summary, question1, question2, question3)
 VALUES('user_01', 'test1@lge.com', 'test1@lge.com', 'qwerty', 'Bumsoo', 'Kim', '192.168.2.4', 1, 1, 'test1@lge.com BumSoo Kim', 'a1', 'a2', 'a3');
 INSERT INTO user_table(uuid, contact_id, email, pwd, firstname, lastname, ip, online, enable, summary, question1, question2, question3)
