@@ -152,6 +152,7 @@ CREATE INDEX `idx_users_contact_id` ON `user_table` (`contact_id`);
 
 CREATE DATABASE studio_project CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
+-- password hidden
 CREATE USER 'team4'@'%' IDENTIFIED BY '******' PASSWORD EXPIRE NEVER;
 GRANT ALL PRIVILEGES ON studio_project.* TO 'team4'@'%';
 
