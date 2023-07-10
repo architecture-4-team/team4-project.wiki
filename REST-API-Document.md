@@ -298,7 +298,7 @@ Get all user list
 ```json
 {
     "Authorization": "user_uuid",
-    "x-feature-type"; "reset"
+    "x-feature-type": "reset"
 }
 ```
 
