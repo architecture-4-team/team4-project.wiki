@@ -1,3 +1,0 @@
-# User Application
-## contact list inquiry
-![test](https://www.plantuml.com/plantuml/svg/RS-n3W8X3CRndQVe2pYuEfXBc1nODCocuHeb8foqwEjRp0sOt0g__3-OMB1AUoQ3GKe5prJtPj6p6EA2MS2VhWuptgW2CdZtTsbB5Wmo2kkC-LLWTrGE1x0fXWS4J0bIPEbByOr2FQP0cUtiJAz6B5jGcrRX6bGfhUO1pZHIlzB-2DMNU_biMzqt4-LPl_y5)
