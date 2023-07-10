@@ -1,5 +1,6 @@
 * Login UI
   * on login complete
+
     send using `window.chrome.webview.postMessage(JSON.stringify(jsonObj))`
 
     ```
@@ -11,6 +12,7 @@
     ```
 * Contacts List UI
   * on call button is cliked
+
     send using `window.chrome.webview.postMessage(JSON.stringify(jsonObj))`
     ```
     var jsonObj = {
