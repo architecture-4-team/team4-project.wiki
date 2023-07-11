@@ -46,6 +46,10 @@
 }
 ```
 
+# SESSION
+* sequence diagram 
+  ![SESSION](https://www.plantuml.com/plantuml/svg/hP9T2zCm58RlyoiEkV3A8NWvnjZOwYYE5TODRmPosfnXC4rAJk84vtyt3PLPFnYYDsd9USxB-q1M7D27s1aXC0PdOzUG5n-q8hWw5nhtMOW-4RhLFTe0yXqrK9F_H5u2CjnuEZupULZtlT4j1kriXY9EeRp_AyOeH4IOBLCgpE6gZG5jWJhK1b0fJyo0La6Fp3Vd5Lmil80sXNm4kQzsvK524qFI42bXbe8YfY1F8NhxFPk7gqMph8kwBgl3ubMp778k0W3Wo-Ft4cJhkWwjadEG8orV_WJOG3Pm8YQRQPHR3vkJ-jFzXCMeStx-_Z3yAkxtkq0JW6FR4gbyozaWZWPGdpURejZ2FpcaMhspJ0DHlNqg-BnvFeVsP9ZWckp7zey71gz_f_DcNUx_fysXEht_6oDFoCwEct0iTcLzAex5zWzsLWcnIcVip3S0)
+
 # Log in/out
 * picture
 
