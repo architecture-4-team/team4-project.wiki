@@ -295,8 +295,7 @@ Get all user list
 
 ```json
 {
-    "Authorization": "user_uuid",
-    "x-feature-type": "reset"
+    "Authorization": "user_uuid"
 }
 ```
 
@@ -317,6 +316,7 @@ Get all user list
     "question2": "answer2",
     "question3": "answer3",
     "contact_id": "asdf@lge.com",
+    "reset": "true"
 }
 ```
 
