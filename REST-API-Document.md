@@ -316,7 +316,7 @@ Get all user list
     "question2": "answer2",
     "question3": "answer3",
     "contact_id": "asdf@lge.com",
-    "reset": "true"
+    "reset": "true (in case of reset password)"
 }
 ```
 
