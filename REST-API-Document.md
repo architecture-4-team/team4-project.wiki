@@ -632,4 +632,54 @@ Get all user list
 </table>
 
 # Schedule
-TODO: Reserve conference call
+## Get schedule list
+Get schedule list
+<table>
+<tr>
+<td>Method</td><td>GET</td>
+<tr>
+<tr>
+<td>URI</td><td>/api/schedule</td>
+<tr>
+<tr>
+<td>Header</td>
+<td>
+
+```json
+{
+    "Authorization": "user_uuid"
+}
+```
+
+</td>
+</tr>
+<tr>
+<td>Body</td>
+<td></td>
+</tr>
+<tr>
+<td>Response</td>
+<td>
+
+```json
+{
+    "result": "ok / nok",
+    "contents": {
+        "response": [
+            {
+                "rid": "room_index",
+                "room_id": "room_uuid",
+                "uuid": "user_uuid",
+                "vport": 5001,
+                "aport": 5002,
+                "created_at": "created date",
+                "updated_at": "updated date"
+            },
+        ]
+    }
+}
+```
+
+</td>
+<tr>
+</table>
