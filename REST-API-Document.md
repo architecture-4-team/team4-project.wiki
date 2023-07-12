@@ -669,7 +669,7 @@ Get schedule list
             {
                 "rid": "room_index",
                 "room_id": "room_uuid",
-                "uuid": "user_uuid",
+                "owner_id": "user_uuid",
                 "vport": 5001,
                 "aport": 5002,
                 "created_at": "created date",
